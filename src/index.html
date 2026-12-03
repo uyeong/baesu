@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="생각하는 배수">
+<meta name="theme-color" content="#1E4A3B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>생각하는 배수</title>
+<style>
+@font-face{font-family:"Jua";src:url(data:font/woff2;base64,/*FONT*/) format("woff2");font-display:block}
+:root{
+  --board:#1E4A3B;--board-hi:#26584A;--board-lo:#163A2E;--edge:rgba(244,241,232,.34);--hair:rgba(244,241,232,.14);
+  --chalk:#F4F1E8;--chalk-2:#C9DDD1;--chalk-3:#9DBBAB;
+  --paper:#F7F3E8;--paper-2:#EFE8D7;--paper-line:#DDD4C0;--ink:#1F2420;--ink-2:#4E574F;
+  --yellow:#FFD84D;--yellow-ink:#2B2614;--pink:#FF9DB0;--pink-ink:#A32D4C;--sky:#93D2F6;--mint:#86DDAE;--ok-ink:#1B7347;
+  --m0:#E4483B;--m1:#2D7FD3;--m2:#F2B230;--m3:#2F9A62;--m4:#8C5BD6;
+  --display:"Jua","Apple SD Gothic Neo",sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--board);color:var(--chalk);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;font-synthesis:none}
+body{overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
+input{font:inherit}
+ol,ul{list-style:none}
+svg{display:block;flex:none}
+b{font-weight:700}
+.display{font-family:var(--display);font-weight:400;letter-spacing:0}
+::selection{background:var(--yellow);color:var(--yellow-ink)}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+*{scrollbar-width:thin;scrollbar-color:var(--chalk-3) transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--chalk-3);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+
+.screen{height:100vh;height:100dvh;padding:calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:12px}
+
+/* ---------- buttons ---------- */
+.btn{min-height:56px;padding:0 22px;border-radius:14px;font-size:19px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s var(--ease),background-color .2s}
+.btn svg{width:22px;height:22px}
+.btn.yellow{background:var(--yellow);color:var(--yellow-ink);box-shadow:0 2px 3px rgba(0,0,0,.22),0 8px 18px rgba(0,0,0,.18)}
+.btn.ghost{border:2px solid var(--edge);color:var(--chalk)}
+.btn.ghost.ink{border-color:var(--paper-line);color:var(--ink)}
+.btn:active:not([disabled]){transform:translateY(2px)}
+.btn[disabled]{opacity:.38;cursor:default}
+.btn.yellow[disabled]{opacity:1;background:transparent;color:var(--chalk-3);box-shadow:inset 0 0 0 2px var(--hair)}
+.btn.hintb{min-height:56px;font-size:16px;padding:0 14px;border:2px solid var(--edge);color:var(--chalk)}
+.btn.hintb svg{width:20px;height:20px;color:var(--yellow)}
+.btn.block{width:100%}
+.btn.xl{min-height:72px;font-size:24px;padding:0 30px;border-radius:18px}
+.btn small{font-weight:600;opacity:.7}
+.icon-btn{min-width:56px;min-height:52px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;color:var(--chalk-2);font-size:17px;font-weight:600}
+.icon-btn svg{width:24px;height:24px}
+.icon-btn:active{background:var(--hair)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;gap:14px;min-height:60px}
+.back{min-height:56px;padding:0 12px 0 4px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;color:var(--chalk-2);font-size:17px;font-weight:600}
+.back svg{width:24px;height:24px}
+.back:active{background:var(--hair)}
+.pno{font-size:44px;line-height:1;color:var(--chalk)}
+.twin-tag{font-size:15px;font-weight:700;color:var(--yellow-ink);background:var(--yellow);border-radius:999px;padding:5px 12px}
+.steps{margin-left:auto;display:flex;gap:6px}
+.steps li{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;padding:8px 13px 8px 9px;border-radius:999px;border:1.5px solid var(--edge);color:var(--chalk-2);white-space:nowrap}
+.steps .sn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--hair)}
+.steps li.done{color:var(--chalk);background:var(--hair);border-color:transparent}
+.steps li.now{background:var(--yellow);border-color:var(--yellow);color:var(--yellow-ink)}
+.steps li.now .sn{background:rgba(43,38,20,.14)}
+
+/* ---------- solve layout ---------- */
+.solve{flex:1;min-height:0;display:grid;gap:14px;grid-template-columns:minmax(430px,43%) 1fr;grid-template-areas:"left pad"}
+.left{grid-area:left;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch;border-radius:14px}
+.left>*{flex:none}
+@media (orientation:landscape){.left{overflow:hidden}.left>#q{flex:0 1 auto;min-height:0;overflow-y:auto}}
+#q{grid-area:q}#a{grid-area:a}#pad{grid-area:pad}
+@media (orientation:portrait){
+  .solve{grid-template-columns:minmax(330px,46%) 1fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"q q" "a pad"}
+  .left{display:contents}
+  .steps li:not(.now) .sl{display:none}.steps li:not(.now){padding:8px}
+  #a{align-self:start;max-height:100%;overflow:auto}
+}
+@media (max-width:1000px) and (orientation:landscape){.steps li:not(.now) .sl{display:none}.steps li:not(.now){padding:8px}}
+
+.sheet{background:var(--paper);color:var(--ink);border-radius:8px;padding:30px 28px 22px;position:relative;box-shadow:0 2px 3px rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.16)}
+.pin{position:absolute;top:10px;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 2px 3px rgba(0,0,0,.3)}
+.pin.l{left:14px;background:var(--m0)}.pin.r{right:14px;background:var(--m1)}
+.qtext{font-size:24px;line-height:1.85;font-weight:600;word-break:keep-all;letter-spacing:-.01em}
+.seg{border-radius:6px;padding:1px 0;transition:background-size .45s var(--ease);background-image:linear-gradient(var(--yellow),var(--yellow));background-repeat:no-repeat;background-position:0 92%;background-size:0 38%}
+.seg.found{background-size:100% 38%}
+.seg.tap{cursor:pointer;border-bottom:2px dotted rgba(31,36,32,.32)}
+.seg.tap.found{border-bottom-color:transparent}
+.seg.tap:active{background-color:rgba(31,36,32,.08)}
+.seg.nope{animation:nope .4s var(--ease)}
+@keyframes nope{30%{background-color:rgba(163,45,76,.16)}}
+.seg{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.numbox{display:flex;gap:6px;margin:16px 0 4px;font-size:56px;line-height:1}
+.numbox span{min-width:52px;text-align:center}
+.numbox .blank{width:56px;height:64px;border:3px solid var(--ink);border-radius:6px;align-self:center}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 4px}
+.ncard{width:62px;height:78px;border-radius:8px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-size:40px;box-shadow:0 2px 0 var(--paper-line)}
+.nums{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.numchip{font-size:30px;padding:6px 16px;border-radius:10px;background:#fff;border:2px solid var(--paper-line)}
+.dice{display:flex;align-items:center;gap:22px;margin:14px 0 4px;flex-wrap:wrap}
+.dice-q{display:flex;gap:10px}
+.die{width:58px;height:58px;border-radius:12px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-size:30px}
+.dice-ref{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dice-ref>span{font-size:15px;color:var(--ink-2);margin-right:4px}
+.face{width:30px;height:30px;border-radius:6px;border:1.5px solid var(--ink-2);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:3px;background:#fff}
+.face i{width:5px;height:5px;border-radius:50%;background:var(--ink);place-self:center;visibility:hidden}
+.face i.on{visibility:visible}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{min-height:56px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid var(--paper-line);font-size:16px;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.chip svg{width:18px;height:18px;color:var(--ink-2)}
+.chip.goal{background:var(--paper-2);border-color:transparent}
+button.chip:active{background:var(--paper-2)}
+.hints{display:flex;flex-direction:column;gap:8px}
+.rulechips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.rulechips>span{font-size:15px;color:var(--ink-2);margin-right:2px}
+.hint{font-size:17px;line-height:1.6;background:rgba(244,241,232,.07);border-radius:10px;padding:10px 14px;border:1.5px solid var(--hair);word-break:keep-all;color:var(--chalk)}
+.hint b{color:var(--yellow);margin-right:6px}
+.btn.paper{min-height:48px;font-size:17px;padding:0 16px;border:1.5px solid var(--paper-line);color:var(--ink);background:#fff}
+.btn.paper svg{color:#B78A00}
+
+/* ---------- tray ---------- */
+.tray{background:var(--board-lo);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.tray-h{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px}
+.tray-h .sn{width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);display:grid;place-items:center;font-size:16px}
+.tray-h.big{font-family:var(--display);font-weight:400;font-size:36px;color:var(--yellow)}
+.tray-p{color:var(--chalk-2);font-size:17px;word-break:keep-all}
+.tray-msg.again{color:var(--pink)}
+.tray-msg{min-height:26px;color:var(--chalk);font-size:17px;font-weight:600;word-break:keep-all}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{min-height:58px;padding:12px 18px;border-radius:12px;border:2px solid var(--edge);background:rgba(244,241,232,.05);font-size:19px;font-weight:600;word-break:keep-all;transition:border-color .2s,background-color .2s}
+.opt.sel{border-color:var(--yellow);background:rgba(255,216,77,.14)}
+.opt[disabled]{opacity:.35;text-decoration:line-through;text-decoration-color:var(--pink)}
+.opts.big{display:grid;grid-template-columns:1fr 1fr}
+.opts.big .opt{font-family:var(--display);font-weight:400;font-size:32px;text-align:center}
+.found-list{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{min-height:44px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;font-size:16px;font-weight:700}
+.fchip.on{background:var(--yellow);color:var(--yellow-ink);animation:pop .4s var(--ease)}
+.fchip.off{border:2px dashed var(--edge);color:var(--chalk-3);min-width:56px;justify-content:center}
+.count{color:var(--chalk-2);font-size:16px}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+
+.ans-label{display:flex;align-items:center;justify-content:space-between;color:var(--chalk-2);font-size:16px;font-weight:600}
+.slots-row{display:flex;align-items:center;gap:12px}
+.slots{display:flex;gap:10px;align-items:center}
+.slot{width:62px;height:72px;border-radius:10px;background:var(--paper);color:var(--ink);font-family:var(--display);font-size:46px;display:grid;place-items:center;box-shadow:inset 0 2px 0 rgba(0,0,0,.08)}
+.slot.wide{width:110px}
+.slot.cur{outline:3px solid var(--yellow);outline-offset:2px}
+.slot.snap{animation:snap .38s var(--ease)}
+@keyframes snap{0%{transform:scale(1.28) rotate(-6deg);background:var(--yellow)}60%{transform:scale(.96)}100%{transform:none}}
+.slot-unit{font-size:22px;font-weight:700}
+.del{margin-left:auto}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.key{height:60px;border-radius:12px;font-family:var(--display);font-size:32px;color:#fff;display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.28);transition:transform .1s var(--ease),box-shadow .1s}
+.key:active:not([disabled]){transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.28)}
+.mag-0{background:var(--m0)}.mag-1{background:var(--m1)}.mag-2{background:var(--m2);color:var(--yellow-ink)}.mag-3{background:var(--m3)}.mag-4{background:var(--m4)}
+.keys.toggle .key{background:rgba(244,241,232,.08);color:var(--chalk);box-shadow:inset 0 0 0 2px var(--edge)}
+.keys.toggle .key.on{background:var(--yellow);color:var(--yellow-ink);box-shadow:0 2px 4px rgba(0,0,0,.28);animation:snap .38s var(--ease)}
+.keys .key[disabled]{opacity:.25}
+.picked{color:var(--chalk-2);font-size:16px;min-height:24px}
+.picked b{color:var(--yellow);font-size:18px}
+.last{color:var(--chalk-3);font-size:15px}
+.checks{display:flex;flex-direction:column;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.55;word-break:keep-all}
+.checks .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
+.checks .ic svg{width:18px;height:18px}
+.checks .ok .ic{background:var(--mint);color:#0F3D27}
+.checks .no .ic{background:var(--pink);color:#4A0E1E}
+.checks .info .ic{background:var(--hair);color:var(--chalk)}
+.checks .no{color:#fff}
+.checks .ok,.checks .info{color:var(--chalk-2)}
+.answer-line{font-size:19px;color:var(--chalk-2)}
+.answer-line b{font-size:34px;color:var(--chalk);margin-left:6px}
+.praise{display:flex;flex-direction:column;gap:8px}
+.praise li{display:flex;gap:10px;align-items:flex-start;font-size:18px;font-weight:600;word-break:keep-all}
+.praise svg{width:24px;height:24px;color:var(--yellow);margin-top:1px}
+
+/* ---------- chalkboard pad ---------- */
+.board{border:2px solid var(--hair);border-radius:14px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.pad-tools{display:flex;align-items:center;gap:6px;padding:10px;flex-wrap:wrap}
+.tool{min-height:56px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--chalk-2)}
+.tool svg{width:22px;height:22px}
+.tool.on{background:var(--chalk);color:var(--board)}
+.tool .sw{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.tool:active{background:var(--hair)}
+.tool.on:active{background:var(--chalk)}
+.pad-tools .sp{flex:1}
+.pad-surface{position:relative;flex:1;min-height:0}
+.pad-surface canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pad-empty{position:absolute;left:0;right:0;top:40%;text-align:center;color:var(--chalk-3);font-size:19px;pointer-events:none;transition:opacity .3s;font-family:var(--display)}
+.pad-empty.gone{opacity:0}
+.pencil-tag{font-size:14px;color:var(--chalk-3);padding:0 8px}
+
+/* ---------- home ---------- */
+.home{display:grid;grid-template-columns:minmax(380px,40%) 1fr;gap:36px;padding-top:calc(28px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.home-left{display:flex;flex-direction:column;gap:22px;min-height:0;overflow:auto;padding:6px 4px}
+.title{font-size:64px;line-height:1.05;color:var(--chalk)}
+.title em{font-style:normal;color:var(--yellow)}
+.lede{font-size:19px;color:var(--chalk-2);word-break:keep-all;max-width:30em}
+.routine{display:flex;flex-direction:column;gap:12px}
+.routine li{display:flex;gap:14px;align-items:center}
+.rn{width:40px;height:40px;border-radius:50%;border:2px solid var(--yellow);color:var(--yellow);display:grid;place-items:center;font-family:var(--display);font-size:22px;flex:none}
+.routine b{display:block;font-size:19px}
+.routine span.rt{color:var(--chalk-2);font-size:16px}
+.home-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.units{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;padding:6px 4px}
+.units h2{font-size:17px;color:var(--chalk-3);font-weight:600;padding:0 4px}
+.unit{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:center;padding:16px 20px;border-radius:14px;background:var(--board-hi);transition:background-color .2s}
+.unit:active{background:#2E6553}
+.magnet{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:30px;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.3)}
+.m-A{background:var(--m0)}.m-B{background:var(--m1)}.m-C{background:var(--m2);color:var(--yellow-ink)}.m-D{background:var(--m3)}.m-E{background:var(--m4)}
+.unit-title{display:block;font-size:21px;font-weight:700}
+.unit-desc{display:block;font-size:16px;color:var(--chalk-2);word-break:keep-all}
+.dots{display:flex;gap:7px;margin-top:10px}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--chalk-3);display:grid;place-items:center;flex:none}
+.dot.doing{border-color:var(--chalk);background:linear-gradient(90deg,var(--chalk) 50%,transparent 50%)}
+.dot.done{border-color:var(--chalk);background:var(--chalk)}
+.dot.star{border:0;color:var(--yellow)}
+.dot.star svg{width:18px;height:18px}
+.unit-count{font-family:var(--display);font-size:34px;color:var(--chalk)}
+.unit-count small{font-size:18px;color:var(--chalk-2)}
+@media (orientation:portrait){.home{display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}.home-left,.units{overflow:visible;flex:none;min-height:auto}.home-tools{margin-top:0}.tool .tl{display:none}.tool{padding:0 12px}}
+
+.hold{position:relative;overflow:hidden}
+.hold::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--yellow)}
+.hold.holding::after{width:100%;transition:width 1.2s linear}
+
+/* ---------- unit screen ---------- */
+.tb-title{font-size:34px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-content:start}
+@media (orientation:portrait){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--paper);color:var(--ink);border-radius:8px;min-height:132px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 3px rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.14);transition:transform .15s var(--ease)}
+.tile:active{transform:translateY(2px)}
+.tile-no{font-size:48px;line-height:1}
+.tile-st{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.tile .dot{border-color:var(--ink-2)}.tile .dot.doing{border-color:var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}.tile .dot.done{border-color:var(--ink);background:var(--ink)}.tile .dot.star{color:#8A6A00}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--chalk-2);font-size:15px;align-items:center}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+
+/* ---------- overlays ---------- */
+.ov{position:fixed;inset:0;z-index:20;background:var(--board);display:flex;flex-direction:column;gap:14px;padding:calc(12px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));animation:ovin .35s var(--ease)}
+@keyframes ovin{from{opacity:0;transform:translateY(12px)}}
+.ov-top{display:flex;align-items:center;gap:14px;min-height:56px}
+.ov-top h2{font-size:34px}
+.ov-top .icon-btn{margin-left:auto}
+.ov-body{flex:1;min-height:0;overflow:auto;-webkit-user-select:text;user-select:text}
+
+.sol-steps{display:flex;gap:8px;flex-wrap:wrap}
+.sol-steps li{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;padding:8px 14px 8px 8px;border-radius:999px;border:1.5px solid var(--edge);color:var(--chalk-2)}
+.sol-steps .sn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--hair);font-size:14px}
+.sol-steps li.now{background:var(--yellow);color:var(--yellow-ink);border-color:var(--yellow)}
+.sol-steps li.done{background:var(--hair);border-color:transparent;color:var(--chalk)}
+.sol-wrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,36%) 1fr;gap:16px}
+@media (orientation:portrait){.sol-wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}.sol-left{flex-direction:row}.sol-left>*{flex:1}.chalkboard{min-height:0}}
+.sol-left{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto}
+.sol-q{flex:none}
+.chalkboard{flex:1;border:2px solid var(--hair);border-radius:14px;padding:18px 22px;font-family:var(--display);min-height:160px}
+.chalkboard p{font-size:15px;color:var(--chalk-3);font-family:var(--body);margin-bottom:8px}
+.cl{display:flex;align-items:baseline;gap:14px;font-size:30px;line-height:1.55;color:var(--chalk);opacity:0;animation:write .5s var(--ease) forwards}
+.cl .nt{font-size:20px;color:var(--chalk-2)}
+.cl .o{color:var(--yellow)}.cl .x{color:var(--pink)}
+.cl.win{color:var(--yellow)}
+.cl.gap{font-size:18px;color:var(--chalk-3)}
+@keyframes write{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.sol-sub{font-size:18px;color:var(--ink-2);margin:-6px 0 14px}
+.sol-q .qtext{font-size:20px}
+.sol-q .numbox{font-size:44px}.sol-q .numbox span{min-width:40px}.sol-q .numbox .blank{width:44px;height:52px}
+.sol-sheet{overflow:auto;padding:28px 30px}
+.sol-sheet h3{font-family:var(--display);font-weight:400;font-size:30px;margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.sol-sheet h3 .sn{width:40px;height:40px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:22px;color:var(--yellow-ink)}
+.sol-body{font-size:19px;line-height:1.7;word-break:keep-all;display:flex;flex-direction:column;gap:14px;max-width:46em}
+.sol-body .muted{color:var(--ink-2)}
+.sol-body .tip{background:var(--paper-2);border-radius:10px;padding:10px 14px}
+.sol-body .answer{font-family:var(--display);font-size:34px}
+.notes{display:flex;flex-direction:column;gap:12px}
+.notes li{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:14px;align-items:baseline}
+.note-k{font-weight:700;background:linear-gradient(transparent 58%,var(--yellow) 58%);justify-self:start;padding:0 2px}
+.verify{display:flex;flex-direction:column;gap:8px}
+.verify li{padding-left:28px;position:relative}
+.verify li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:7px;border-left:3px solid var(--ok-ink);border-bottom:3px solid var(--ok-ink);transform:rotate(-45deg)}
+.scan{border-collapse:collapse;width:100%;font-size:18px}
+.scan th{font-size:15px;font-weight:600;color:var(--ink-2);text-align:left;padding:8px 10px;border-bottom:2px solid var(--paper-line)}
+.scan td{padding:9px 10px;border-bottom:1px solid var(--paper-line);vertical-align:top}
+.scan td.num{font-family:var(--display);font-size:24px;white-space:nowrap}
+.scan .put{color:var(--m1);font-weight:400}
+.scan tr.hit td{background:rgba(255,216,77,.38)}
+.scan tr.gap td{color:var(--ink-2);text-align:center;font-size:16px}
+.mk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:14px;font-weight:800;margin-right:4px}
+.mk.y{background:#CDEEDB;color:var(--ok-ink)}.mk.n{background:#FBD5DE;color:var(--pink-ink)}
+.hit-tag{color:var(--ok-ink);white-space:nowrap}
+.ov-foot{display:flex;align-items:center;gap:14px}
+.ov-foot .pager{margin:0 auto;color:var(--chalk-2);font-size:17px}
+
+.rules-wrap{display:grid;grid-template-columns:260px 1fr;gap:16px;flex:1;min-height:0}
+@media (orientation:portrait){.rules-wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+.rule-nav{display:flex;flex-direction:column;gap:6px;overflow:auto}
+@media (orientation:portrait){.rule-nav{flex-direction:row;flex-wrap:wrap}}
+.rule-nav button{min-height:48px;padding:0 16px;border-radius:12px;font-size:17px;font-weight:600;color:var(--chalk-2);text-align:left}
+.rule-nav button.on{background:var(--yellow);color:var(--yellow-ink)}
+.note{overflow:auto;padding:28px 32px}
+.note section{padding:20px 0 24px;border-bottom:1.5px dashed var(--paper-line)}
+.note section:first-child{padding-top:0}
+.note section:last-child{border-bottom:0}
+.note h3{font-family:var(--display);font-weight:400;font-size:30px;margin-bottom:6px}
+.note .rule{font-size:21px;font-weight:700;line-height:1.6;word-break:keep-all}
+.note .rule mark{background:linear-gradient(transparent 58%,var(--yellow) 58%);color:inherit}
+.note .why{margin-top:12px;font-size:18px;line-height:1.75;color:var(--ink);word-break:keep-all;background:var(--paper-2);border-radius:10px;padding:14px 16px}
+.note .why b{display:block;margin-bottom:4px}
+.note .ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.note .ex span{font-size:16px;padding:6px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--paper-line)}
+.note .flash{animation:flash 1.4s var(--ease)}
+@keyframes flash{0%,40%{background:rgba(255,216,77,.45)}}
+.grid4{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px;max-width:520px}
+.grid4 span{font-family:var(--display);font-size:18px;text-align:center;padding:4px 0;border-radius:6px;background:#fff}
+.tester{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.tester input{width:200px;height:56px;border-radius:12px;border:2px solid var(--paper-line);background:#fff;padding:0 16px;font-family:var(--display);font-size:30px;color:var(--ink);-webkit-user-select:text;user-select:text}
+.tester input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.tout{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tout li{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.55;word-break:keep-all}
+.tout .lab{min-width:84px;font-weight:700}
+
+.parent{overflow:auto;padding:28px 32px;font-size:17px}
+.parent h3{font-size:22px;font-weight:700;margin:22px 0 10px}
+.parent h3:first-child{margin-top:0}
+.summary{display:flex;flex-direction:column;gap:6px;line-height:1.7;word-break:keep-all}
+.summary b{font-family:var(--display);font-weight:400;font-size:22px}
+.insight{background:var(--paper-2);border-radius:10px;padding:14px 16px;line-height:1.7;word-break:keep-all;margin-bottom:8px}
+.insight b{display:block}
+.ptable{border-collapse:collapse;width:100%;font-size:16px}
+.ptable th{text-align:left;color:var(--ink-2);font-weight:600;font-size:14px;padding:6px 8px;border-bottom:2px solid var(--paper-line)}
+.ptable td{padding:7px 8px;border-bottom:1px solid var(--paper-line)}
+.ptable td:first-child{font-family:var(--display);font-size:19px}
+.switch{display:flex;align-items:center;gap:14px;min-height:56px}
+.switch input{width:28px;height:28px;accent-color:var(--m3)}
+
+.dust{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:30;animation:dust .9s var(--ease) forwards}
+@keyframes dust{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.dust{display:none}}
+@media (orientation:landscape) and (max-height:900px){.qtext{font-size:22px;line-height:1.7}.rulechips{margin-top:10px}.rulechips .chip{min-height:48px}.ans-label .btn.hintb{min-height:48px}.sheet{padding:26px 24px 18px}.numbox{font-size:48px;margin-top:10px}.ncard{height:68px;width:56px;font-size:36px}.cards{margin-top:10px}.tray{gap:10px;padding:16px}.slot{width:54px;height:60px;font-size:38px}.key{height:52px;font-size:28px}.keys{gap:8px}.hint{font-size:16px;padding:8px 12px}.die{width:46px;height:46px;font-size:24px}.dice{margin:8px 0 0;row-gap:8px}.rulechips{margin-top:8px}.qtext{line-height:1.6}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="overlay"></div>
+<script>/*ENGINE*/</script>
+<script>
+'use strict';
+const E = window.Engine;
+const $ = (s, el = document) => el.querySelector(s);
+const app = $('#app'), ovEl = $('#overlay');
+const DEF = Object.fromEntries(E.DEFS.map(d => [d.id, d]));
+const UNIT = Object.fromEntries(E.UNITS.map(u => [u.id, u]));
+
+// ---------- icons (authored SVG, 2px stroke) ----------
+const sv = (p, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${p}</svg>`;
+const I = {
+  back: sv('<path d="M15 5l-7 7 7 7"/>'),
+  book: sv('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7"/>'),
+  bulb: sv('<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>'),
+  chalk: sv('<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>'),
+  eraser: sv('<path d="M8 20h12"/><path d="M5.5 15.5l9-9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L13 18H8.5z"/><path d="M10 11l5 5"/>'),
+  undo: sv('<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),
+  trash: sv('<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>'),
+  check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'stroke-width="3"'),
+  redo: sv('<path d="M12 7v6"/><path d="M12 17.5v.5"/>', 'stroke-width="3"'),
+  info: sv('<path d="M12 11v6"/><path d="M12 7.5v.5"/>', 'stroke-width="3"'),
+  star: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>`,
+  x: sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+  lock: sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  del: sv('<path d="M9 5h11v14H9l-6-7z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/>'),
+  arrow: sv('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+};
+
+// ---------- storage ----------
+const KEY = 'baesu-think-v1';
+function loadStore() {
+  let s; try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { s = {}; }
+  s.probs = s.probs || {};
+  s.stats = Object.assign({ kinds: {}, askMiss: 0, condMiss: 0, reveal: 0, subs: 0, wrong: 0, hints: 0 }, s.stats || {});
+  s.settings = Object.assign({ readStep: true }, s.settings || {});
+  return s;
+}
+let store = loadStore();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const rec = id => (store.probs[id] = store.probs[id] || { tries: 0, solved: false, first: false, hints: 0, askMiss: 0, condMiss: 0, sol: false, twinOK: false, twinTries: 0 });
+function status(id) {
+  const r = store.probs[id];
+  if (!r) return 'new';
+  if ((r.solved || r.sol) && r.twinOK) return r.first ? 'star' : 'done';
+  if (r.tries || r.sol || r.solved || r.askMiss || r.condMiss) return 'doing';
+  return 'new';
+}
+const isDone = id => ['done', 'star'].includes(status(id));
+const dot = st => `<i class="dot ${st}" aria-hidden="true">${st === 'star' ? I.star : ''}</i>`;
+const ST_LABEL = { new: '아직 안 풀었어요', doing: '푸는 중', done: '쌍둥이까지 완료', star: '첫 도전에 완료' };
+
+const STEP_NAMES = ['무엇을 구하나요?', '조건 찾기', '후보 써서 확인', '마지막 점검'];
+const ROUTINE = [
+  ['무엇을 구하나요?', '답의 모양을 먼저 정해요.'],
+  ['조건 찾기', '답이 지켜야 할 약속에 밑줄을 그어요.'],
+  ['후보 써서 확인', '될 만한 수를 연습장에 쓰고 조건에 하나씩 대어 봐요.'],
+  ['마지막 점검', '고른 답이 조건을 모두 지키는지 다시 봐요.'],
+];
+
+// =========================================================
+// Home
+// =========================================================
+function renderHome() {
+  closeOverlay();
+  const next = E.DEFS.find(d => !isDone(d.id));
+  app.innerHTML = `<div class="screen home">
+    <section class="home-left">
+      <h1 class="title display">생각하는<br><em>배수</em></h1>
+      <p class="lede">답이 바로 떠오르지 않아도 괜찮아요. 순서대로 생각하면 풀 수 있어요.</p>
+      <ol class="routine">${ROUTINE.map((r, i) => `<li><span class="rn">${i + 1}</span><div><b>${r[0]}</b><span class="rt">${r[1]}</span></div></li>`).join('')}</ol>
+      ${next ? `<button class="btn yellow xl" data-act="start" data-id="${next.id}">${status(next.id) === 'new' && next.id === 'A1' ? '시작하기' : '이어서 풀기'} <small>${next.id}</small>${I.arrow}</button>` : '<p class="lede">50문제를 모두 끝냈어요. 정말 멋져요!</p>'}
+      <div class="home-tools">
+        <button class="btn ghost" data-act="rules">${I.book} 규칙 노트</button>
+        <button class="btn ghost hold" data-hold="parent" aria-label="보호자 화면, 길게 누르세요">${I.lock} 보호자 <small>길게 누르기</small></button>
+      </div>
+    </section>
+    <section class="units" aria-label="단원">
+      ${E.UNITS.map(u => {
+        const defs = E.DEFS.filter(d => d.unit === u.id), n = defs.filter(d => isDone(d.id)).length;
+        return `<button class="unit" data-act="unit" data-u="${u.id}"><span class="magnet m-${u.id}">${u.id}</span><span><span class="unit-title">${u.title}</span><span class="unit-desc">${u.desc}</span><span class="dots">${defs.map(d => dot(status(d.id))).join('')}</span></span><span class="unit-count">${n}<small>/10</small></span></button>`;
+      }).join('')}
+    </section>
+  </div>`;
+}
+
+// =========================================================
+// Unit
+// =========================================================
+function renderUnit(uid) {
+  closeOverlay();
+  const u = UNIT[uid], defs = E.DEFS.filter(d => d.unit === uid);
+  app.innerHTML = `<div class="screen">
+    <header class="topbar"><button class="back" data-act="home">${I.back} 처음으로</button><span class="magnet m-${uid}">${uid}</span><h1 class="tb-title display">${u.title}</h1></header>
+    <p class="lede">${u.desc} 문제를 풀고 나면 숫자만 바뀐 쌍둥이 문제가 나와요.</p>
+    <div class="tiles">${defs.map(d => { const st = status(d.id); return `<button class="tile" data-act="start" data-id="${d.id}" aria-label="${d.no}번, ${ST_LABEL[st]}"><span class="tile-no display">${d.no}</span><span class="tile-st">${dot(st)} ${ST_LABEL[st]}</span></button>`; }).join('')}</div>
+    <div class="legend">${['new', 'doing', 'done', 'star'].map(s => `<span>${dot(s)} ${ST_LABEL[s]}</span>`).join('')}</div>
+  </div>`;
+}
+
+// =========================================================
+// Solve
+// =========================================================
+let S = null, pad = null;
+const condIdx = prob => prob.segs.map((s, i) => (s.c ? i : -1)).filter(i => i >= 0);
+function initInput(prob) { return prob.input.type === 'digits' ? new Set() : prob.input.type === 'choice' ? null : ''; }
+
+function startProblem(id, twin = false) {
+  closeOverlay();
+  const d = DEF[id], prob = twin ? d.twin() : d.make();
+  S = { id, d, prob, twin, phase: store.settings.readStep ? 'ask' : 'solve', askWrong: new Set(), found: new Set(), hints: 0, attempts: 0, input: initInput(prob), view: 'input', res: null, last: null, msg: '', snap: -1, sel: null };
+  S.askLabel = prob.ask.options[prob.ask.correct];
+  if (S.phase === 'solve') condIdx(prob).forEach(i => S.found.add(i));
+  app.innerHTML = `<div class="screen">
+    <header class="topbar">
+      <button class="back" data-act="unit" data-u="${d.unit}">${I.back} ${UNIT[d.unit].title}</button>
+      <span class="pno display">${d.id}</span>${twin ? '<span class="twin-tag">쌍둥이 문제</span>' : ''}
+      <ol class="steps" id="steps" aria-label="생각 순서"></ol>
+      <button class="icon-btn" data-act="rules" aria-label="규칙 노트 열기">${I.book}<span>규칙</span></button>
+    </header>
+    <main class="solve">
+      <div class="left"><section class="sheet" id="q" aria-label="문제"></section>
+      <section class="tray" id="a" aria-live="polite"></section></div>
+      <section class="board" id="pad" aria-label="연습장">
+        <div class="pad-tools">
+          <button class="tool on" data-act="tool" data-tool="pen" data-color="#F4F1E8">${I.chalk}<span class="tl">분필</span></button>
+          <button class="tool" data-act="tool" data-tool="pen" data-color="#FFD84D"><span class="sw" style="background:#FFD84D"></span><span class="tl">노랑</span></button>
+          <button class="tool" data-act="tool" data-tool="pen" data-color="#FF9DB0"><span class="sw" style="background:#FF9DB0"></span><span class="tl">분홍</span></button>
+          <button class="tool" data-act="tool" data-tool="eraser">${I.eraser}<span class="tl">지우개</span></button>
+          <span class="sp"></span>
+          <span class="pencil-tag" id="pencilTag" hidden>펜슬로만 써져요</span>
+          <button class="tool" data-act="undo" aria-label="되돌리기">${I.undo}</button>
+          <button class="tool" data-act="clear" aria-label="모두 지우기">${I.trash}</button>
+        </div>
+        <div class="pad-surface"><canvas></canvas><p class="pad-empty" id="padEmpty">여기는 연습장이에요. 후보를 써 보세요.</p></div>
+      </section>
+    </main>
+  </div>`;
+  pad = new Pad($('#pad canvas'), () => { $('#padEmpty').classList.add('gone'); }, () => { $('#pencilTag').hidden = false; });
+  renderAll();
+}
+function renderAll() { renderSteps(); renderQ(); renderA(); }
+function stepIndex() { return S.phase === 'ask' ? 0 : S.phase === 'cond' ? 1 : S.view === 'input' ? 2 : 3; }
+function renderSteps() {
+  const cur = stepIndex(), names = STEP_NAMES;
+  $('#steps').innerHTML = names.map((n, i) => `<li class="${i === cur ? 'now' : i < cur ? 'done' : ''}" ${i === cur ? 'aria-current="step"' : ''}><span class="sn">${i + 1}</span><span class="sl">${n}</span></li>`).join('');
+}
+function segText(prob, opts = {}) {
+  return prob.segs.map((s, i) => {
+    const sp = i && !s.g ? ' ' : '';
+    let cls = 'seg';
+    if (opts.tap) cls += ' tap';
+    if (s.c && opts.found && opts.found.has(i)) cls += ' found';
+    const a = opts.tap ? ` data-act="seg" data-i="${i}" role="button" tabindex="0"` : '';
+    return `${sp}<span class="${cls}"${a}>${s.t}</span>`;
+  }).join('');
+}
+function dieFace(f) {
+  const on = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[f];
+  return `<span class="face" aria-label="${f}">${Array.from({ length: 9 }, (_, i) => `<i class="${on.includes(i) ? 'on' : ''}"></i>`).join('')}</span>`;
+}
+function displayHtml(dp) {
+  if (!dp) return '';
+  if (dp.type === 'num') return `<div class="numbox display" aria-label="${dp.text}">${dp.text.split('').map(c => (c === '□' ? '<span class="blank"></span>' : `<span>${c}</span>`)).join('')}</div>`;
+  if (dp.type === 'cards') return `<div class="cards" aria-label="숫자 카드">${dp.cards.map(c => `<span class="ncard display">${c}</span>`).join('')}</div>`;
+  if (dp.type === 'nums') return `<div class="nums">${dp.nums.map(n => `<span class="numchip display">${n}</span>`).join('')}</div>`;
+  if (dp.type === 'dice') return `<div class="dice"><div class="dice-q">${'<span class="die display">?</span>'.repeat(dp.n)}</div><div class="dice-ref"><span>주사위 한 개의 눈</span>${[1, 2, 3, 4, 5, 6].map(dieFace).join('')}</div></div>`;
+  return '';
+}
+function renderQ() {
+  const prob = S.prob, solve = S.phase === 'solve';
+  let extra = '';
+  if (solve) {
+    const seen = new Set();
+    const chips = prob.segs.filter(s => s.r && !seen.has(s.r) && seen.add(s.r)).map(s => `<button class="chip" data-act="rule" data-rule="${s.r}">${I.book}${s.c} 규칙</button>`).join('');
+    extra = chips ? `<div class="rulechips">${chips}</div>` : '';
+  }
+  $('#q').innerHTML = `<span class="pin l"></span><span class="pin r"></span>
+    <p class="qtext">${segText(prob, { tap: S.phase === 'cond', found: S.found })}</p>${displayHtml(prob.display)}${extra}`;
+}
+
+function renderA() {
+  const a = $('#a'), prob = S.prob;
+  if (S.phase === 'ask') {
+    a.innerHTML = `<h2 class="tray-h"><span class="sn">1</span>무엇을 구하나요?</h2>
+      <p class="tray-p">답은 어떤 모양일까요? 문제의 마지막 문장을 읽어 보세요.</p>
+      <div class="opts">${prob.ask.options.map((o, i) => `<button class="opt" data-act="ask" data-i="${i}" ${S.askWrong.has(i) ? 'disabled' : ''}>${o}</button>`).join('')}</div>
+      <p class="tray-msg ${S.again ? 'again' : ''}">${S.msg}</p>`;
+    return;
+  }
+  if (S.phase === 'cond') {
+    const ids = condIdx(prob), n = ids.filter(i => S.found.has(i)).length;
+    a.innerHTML = `<h2 class="tray-h"><span class="sn">2</span>조건을 모두 찾아 눌러요</h2>
+      <p class="tray-p">답이 꼭 지켜야 하는 약속을 문제에서 찾아 눌러 보세요. 모두 ${ids.length}개예요.</p>
+      <div class="found-list">${ids.map(i => (S.found.has(i) ? `<span class="fchip on">${prob.segs[i].c}</span>` : '<span class="fchip off">?</span>')).join('')}</div>
+      <p class="tray-msg ${S.again ? 'again' : ''}">${S.msg}</p>
+      <div class="row"><button class="btn ghost" data-act="reveal" ${n === ids.length ? 'disabled' : ''}>하나만 알려 주세요</button></div>`;
+    return;
+  }
+  if (S.view === 'feedback') {
+    const r = S.res, anyOk = r.items.some(i => i.ok && i.kind !== 'info');
+    a.innerHTML = `<h2 class="tray-h">${anyOk ? '거의 다 왔어요' : '같이 확인해 봐요'}</h2>
+      <p class="tray-p">${S.last ? `내 답 <b>${S.last}</b>을 조건마다 확인했어요.` : ''} 맞은 것과 다시 볼 것을 나눠서 보여 줄게요.</p>
+      ${checksHtml(r.items)}
+      ${S.attempts >= 3 ? '<p class="tray-p">어려운 문제예요. 풀이를 보고 이해한 다음, 쌍둥이 문제로 다시 도전해도 괜찮아요.</p>' : ''}
+      <div class="row"><button class="btn yellow" data-act="retry">다시 풀어 볼게요</button>${S.hints < 3 ? `<button class="btn ghost" data-act="hint">${I.bulb} 힌트</button>` : ''}${S.attempts >= 2 ? '<button class="btn ghost" data-act="solution">풀이 보기</button>' : ''}</div>`;
+    return;
+  }
+  if (S.view === 'correct') {
+    const r = S.res, twinDone = S.twin;
+    a.innerHTML = `<h2 class="tray-h big">정답이에요!</h2>
+      <p class="answer-line">답<b class="display">${prob.answerText}</b></p>
+      <ul class="praise">${praise().map(t => `<li>${I.star}<span>${t}</span></li>`).join('')}</ul>
+      ${checksHtml(r.items.filter(i => i.kind !== 'info'))}
+      <div class="row">${twinDone
+        ? `<button class="btn yellow" data-act="next">다음 문제 ${I.arrow}</button><button class="btn ghost" data-act="solution">풀이 보기</button><button class="btn ghost" data-act="twin">쌍둥이 하나 더</button>`
+        : `<button class="btn yellow" data-act="solution">풀이 단계 보기</button><button class="btn ghost" data-act="twin">바로 쌍둥이 문제</button>`}</div>`;
+    return;
+  }
+  // input view
+  const inp = prob.input;
+  let widget = '', ready = false;
+  if (inp.type === 'number') {
+    const v = S.input;
+    const slots = inp.slots
+      ? Array.from({ length: inp.slots }, (_, i) => `<span class="slot ${i === v.length ? 'cur' : ''} ${S.snap === i ? 'snap' : ''}">${v[i] || ''}</span>`).join('')
+      : `<span class="slot wide ${v ? '' : 'cur'} ${S.snap >= 0 ? 'snap' : ''}">${v}</span><span class="slot-unit">${inp.unit || ''}</span>`;
+    ready = inp.slots ? v.length === inp.slots : v.length > 0;
+    widget = `<div class="slots-row"><div class="slots" aria-label="답 칸, ${v || '비어 있음'}">${slots}</div><button class="icon-btn del" data-act="del" aria-label="한 칸 지우기">${I.del}</button></div>
+      <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n, i) => `<button class="key mag-${i % 5}" data-act="key" data-k="${n}">${n}</button>`).join('')}</div>`;
+  } else if (inp.type === 'digits') {
+    const sel = [...S.input].sort((x, y) => x - y);
+    ready = sel.length > 0;
+    widget = `<p class="picked">${sel.length ? `고른 숫자 <b>${sel.join(', ')}</b>` : '□에 들어갈 수 있는 숫자를 모두 눌러 고르세요.'}</p>
+      <div class="keys toggle">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="key ${S.input.has(n) ? 'on' : ''}" data-act="toggle" data-k="${n}" aria-pressed="${S.input.has(n)}" ${inp.exclude.includes(n) ? 'disabled' : ''}>${n}</button>`).join('')}</div>`;
+  } else {
+    ready = S.input !== null;
+    widget = `<div class="opts ${inp.big ? 'big' : ''}">${inp.options.map((o, i) => `<button class="opt ${S.input === i ? 'sel' : ''}" data-act="choose" data-i="${i}" aria-pressed="${S.input === i}">${o}</button>`).join('')}</div>`;
+  }
+  const hintList = prob.hints.slice(0, S.hints).map((h, i) => `<p class="hint"><b>힌트 ${i + 1}</b>${h}</p>`).join('');
+  a.innerHTML = `${hintList ? `<div class="hints">${hintList}</div>` : ''}<div class="ans-label"><span>답 · ${S.askLabel}${S.last ? `<span class="last"> · 지난 답 ${S.last}</span>` : ''}</span>${S.hints < 3 ? `<button class="btn hintb" data-act="hint">${I.bulb} ${S.hints ? '힌트 하나 더' : '힌트'} <small>${S.hints}/3</small></button>` : ''}</div>
+    ${widget}
+    <button class="btn yellow block" data-act="submit" ${ready ? '' : 'disabled'}>답 확인하기</button>`;
+  S.snap = -1;
+}
+function checksHtml(items) {
+  return `<ul class="checks">${items.map(i => { const c = i.kind === 'info' ? 'info' : i.ok ? 'ok' : 'no'; return `<li class="${c}"><span class="ic">${c === 'info' ? I.info : c === 'ok' ? I.check : I.redo}</span><span>${i.text}</span></li>`; }).join('')}</ul>`;
+}
+function praise() {
+  const out = [];
+  const r = rec(S.id);
+  if (store.settings.readStep && !S.askWrong.size && !S.condMiss && !S.revealed) out.push('문제를 꼼꼼히 읽고 조건을 하나도 빠뜨리지 않았어요.');
+  if (pad && pad.strokes > 0) out.push('연습장에 써 가며 풀었어요. 이렇게 푸는 게 진짜 실력이에요.');
+  if (S.attempts > 1) out.push('틀린 곳을 확인하고 스스로 고쳤어요. 이게 제일 멋진 일이에요.');
+  if (S.hints > 0) out.push('힌트를 보고 끝까지 해냈어요.');
+  if (!out.length) out.push('조건을 하나씩 확인해서 답을 찾았어요.');
+  return out.slice(0, 2);
+}
+
+// ---------- solve actions ----------
+function onAsk(i) {
+  const r = rec(S.id);
+  if (i === S.prob.ask.correct) {
+    S.phase = 'cond'; S.again = false;
+    S.msg = `맞아요. 답은 '${S.askLabel}'예요.`;
+  } else {
+    S.askWrong.add(i); r.askMiss++; store.stats.askMiss++; save();
+    S.again = true;
+    S.msg = '다시 읽어 볼까요? 문제의 마지막 문장에 무엇을 구하는지 나와 있어요.';
+  }
+  renderAll();
+}
+function onSeg(i, el) {
+  const s = S.prob.segs[i], r = rec(S.id);
+  if (s.c) {
+    if (S.found.has(i)) return;
+    S.found.add(i);
+    el.classList.add('found');
+    const left = condIdx(S.prob).filter(k => !S.found.has(k)).length;
+    S.again = false;
+    S.msg = left ? `'${s.c}' 찾았어요! ${left}개 남았어요.` : '조건을 모두 찾았어요. 이제 연습장에 후보를 써 볼까요?';
+    renderA();
+    if (!left) setTimeout(() => { if (S && S.phase === 'cond') { S.phase = 'solve'; S.msg = ''; renderAll(); } }, 1100);
+  } else {
+    S.condMiss = (S.condMiss || 0) + 1; r.condMiss++; store.stats.condMiss++; save();
+    el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+    S.again = true;
+    S.msg = '그 부분은 조건이 아니에요. 답이 꼭 지켜야 하는 약속을 찾아요.';
+    renderA();
+  }
+}
+function onReveal() {
+  const i = condIdx(S.prob).find(k => !S.found.has(k));
+  if (i === undefined) return;
+  S.revealed = (S.revealed || 0) + 1; store.stats.reveal++; save();
+  const el = document.querySelector(`.seg[data-i="${i}"]`);
+  onSeg(i, el);
+}
+function onSubmit() {
+  const prob = S.prob, inp = prob.input;
+  const val = inp.type === 'digits' ? [...S.input] : S.input;
+  const r = prob.check(val), pr = rec(S.id);
+  S.attempts++; S.res = r;
+  S.last = inp.type === 'digits' ? [...S.input].sort((x, y) => x - y).join(', ') : inp.type === 'choice' ? (inp.big ? inp.options[val] : '') : val + (inp.unit || '');
+  if (S.twin) pr.twinTries++; else pr.tries++;
+  store.stats.subs++;
+  if (r.ok) {
+    S.view = 'correct';
+    if (S.twin) pr.twinOK = true;
+    else { pr.solved = true; if (S.attempts === 1 && S.hints === 0 && !pr.sol) pr.first = true; }
+  } else {
+    S.view = 'feedback'; store.stats.wrong++;
+    new Set(r.items.filter(i => !i.ok).map(i => i.kind)).forEach(k => { store.stats.kinds[k] = (store.stats.kinds[k] || 0) + 1; });
+  }
+  save(); renderSteps(); renderA();
+  if (r.ok) dust($('#a .tray-h'));
+}
+function onHint() {
+  if (S.hints >= 3) return;
+  S.hints++; rec(S.id).hints++; store.stats.hints++; save();
+  if (S.view === 'feedback') S.view = 'input';
+  renderAll();
+  const hs = document.querySelectorAll('#a .hint'); if (hs.length) hs[hs.length - 1].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function goNext() {
+  const i = E.DEFS.findIndex(d => d.id === S.id), nx = E.DEFS[i + 1];
+  if (nx && nx.unit === S.d.unit) startProblem(nx.id); else renderUnit(S.d.unit);
+}
+
+function dust(anchor) {
+  if (!anchor || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const b = anchor.getBoundingClientRect(), cols = ['#FFD84D', '#FF9DB0', '#93D2F6', '#F4F1E8'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('span'); d.className = 'dust';
+    const a = Math.random() * Math.PI * 2, r = 50 + Math.random() * 110;
+    d.style.cssText = `left:${b.left + 70}px;top:${b.top + b.height / 2}px;background:${cols[i % 4]};--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r - 30}px`;
+    document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
+  }
+}
+
+// =========================================================
+// Chalkboard pad (Apple Pencil aware)
+// =========================================================
+class Pad {
+  constructor(canvas, onFirst, onPen) {
+    this.c = canvas; this.ctx = canvas.getContext('2d'); this.ops = []; this.cur = null;
+    this.tool = 'pen'; this.color = '#F4F1E8'; this.penSeen = false; this.strokes = 0; this.onFirst = onFirst; this.onPen = onPen;
+    this.resize = this.resize.bind(this);
+    new ResizeObserver(this.resize).observe(canvas);
+    canvas.addEventListener('pointerdown', e => this.down(e));
+    canvas.addEventListener('pointermove', e => this.move(e));
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => canvas.addEventListener(t, () => this.up()));
+    canvas.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+    this.resize();
+  }
+  resize() {
+    const r = this.c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    if (!r.width) return;
+    this.c.width = Math.round(r.width * dpr); this.c.height = Math.round(r.height * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); this.redraw();
+  }
+  pt(e) { const r = this.c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, e.pointerType === 'pen' ? (e.pressure || .5) : .5]; }
+  down(e) {
+    if (e.pointerType === 'pen' && !this.penSeen) { this.penSeen = true; this.onPen && this.onPen(); }
+    if (this.penSeen && e.pointerType === 'touch') return; // palm rejection once a Pencil is in use
+    this.c.setPointerCapture && this.c.setPointerCapture(e.pointerId);
+    this.cur = { tool: this.tool, color: this.color, pts: [this.pt(e)] };
+    this.ops.push(this.cur); this.drawDot(this.cur);
+  }
+  move(e) {
+    if (!this.cur) return;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of (evs.length ? evs : [e])) { const p = this.pt(ev), q = this.cur.pts[this.cur.pts.length - 1]; this.cur.pts.push(p); this.seg(this.cur, q, p); }
+  }
+  up() { if (!this.cur) return; if (this.cur.tool === 'pen') { this.strokes++; if (this.strokes === 1) this.onFirst && this.onFirst(); } this.cur = null; }
+  width(s, p) { return s.tool === 'eraser' ? 34 : 2.2 + p * 3.6; }
+  style(s) { const x = this.ctx; x.globalCompositeOperation = s.tool === 'eraser' ? 'destination-out' : 'source-over'; x.strokeStyle = s.color; x.fillStyle = s.color; x.lineCap = 'round'; x.lineJoin = 'round'; x.globalAlpha = s.tool === 'eraser' ? 1 : .94; }
+  drawDot(s) { const [x, y, p] = s.pts[0]; this.style(s); this.ctx.beginPath(); this.ctx.arc(x, y, this.width(s, p) / 2, 0, Math.PI * 2); this.ctx.fill(); }
+  seg(s, a, b) { this.style(s); const x = this.ctx; x.lineWidth = this.width(s, b[2]); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
+  redraw() {
+    const x = this.ctx; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, this.c.width, this.c.height); x.restore();
+    for (const s of this.ops) {
+      if (s.clear) { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, this.c.width, this.c.height); x.restore(); continue; }
+      this.drawDot(s); for (let i = 1; i < s.pts.length; i++) this.seg(s, s.pts[i - 1], s.pts[i]);
+    }
+  }
+  undo() { this.ops.pop(); this.redraw(); }
+  clear() { if (this.ops.length && !this.ops[this.ops.length - 1].clear) { this.ops.push({ clear: true }); this.redraw(); } }
+}
+
+// =========================================================
+// Solution viewer
+// =========================================================
+let SOL = 0;
+function openSolution() {
+  const pr = rec(S.id);
+  if (!S.res || !S.res.ok) { if (!S.twin) pr.sol = true; save(); }
+  SOL = 0; renderSolution();
+}
+function renderSolution() {
+  const prob = S.prob, st = prob.steps[SOL], last = SOL === prob.steps.length - 1;
+  const solved = S.res && S.res.ok;
+  const doneLabel = !S.twin ? '쌍둥이 문제 풀기' : solved ? '다음 문제' : '쌍둥이 하나 더';
+  ovEl.innerHTML = `<div class="ov" role="dialog" aria-label="풀이">
+    <header class="ov-top"><h2 class="display">${S.d.id} 풀이${S.twin ? ' · 쌍둥이' : ''}</h2>
+      <ol class="sol-steps">${STEP_NAMES.map((s, k) => `<li class="${k === SOL ? 'now' : k < SOL ? 'done' : ''}"><span class="sn">${k + 1}</span>${s}</li>`).join('')}</ol>
+      <button class="icon-btn" data-act="close">${I.x} 닫기</button></header>
+    <div class="sol-wrap">
+      <div class="sol-left"><section class="sheet sol-q"><span class="pin l"></span><span class="pin r"></span><p class="qtext">${segText(prob, { found: new Set(condIdx(prob)) })}</p>${displayHtml(prob.display)}</section>${chalkHtml()}</div>
+      <article class="sheet sol-sheet" id="solSheet"><h3><span class="sn">${SOL + 1}</span>${STEP_NAMES[SOL]}</h3><p class="sol-sub">${st.title}</p><div class="sol-body">${st.html}</div></article>
+    </div>
+    <footer class="ov-foot"><button class="btn ghost" data-act="sol-prev" ${SOL ? '' : 'disabled'}>${I.back} 이전</button><span class="pager">${SOL + 1} / ${prob.steps.length}</span>
+      <button class="btn yellow" data-act="${last ? 'sol-done' : 'sol-next'}">${last ? doneLabel : '다음'} ${I.arrow}</button></footer>
+  </div>`;
+  const sh = $('#solSheet'); let x0 = null;
+  sh.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  sh.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (dx < -70 && !last) { SOL++; renderSolution(); } else if (dx > 70 && SOL) { SOL--; renderSolution(); } });
+}
+function chalkHtml() {
+  const c = S.prob.steps[2].chalk;
+  if (!c) return '';
+  if (SOL < 2) return `<section class="chalkboard" aria-label="칠판"><p>3단계에서 칠판에 후보를 써 볼게요.</p></section>`;
+  return `<section class="chalkboard" aria-label="칠판에 쓴 후보"><p>칠판에 후보를 쓰고 하나씩 확인했어요.</p>${c.map((l, i) => l.gap
+    ? `<div class="cl gap" style="animation-delay:${i * 0.18}s">… ${l.gap}개 더 …</div>`
+    : `<div class="cl ${l.ok ? 'win' : ''}" style="animation-delay:${i * 0.18}s">${l.t}<span class="${l.ok ? 'o' : 'x'}">${l.ok ? '○' : '✗'}</span><span class="nt">${l.note}</span></div>`).join('')}</section>`;
+}
+function solutionDone() {
+  const solved = S.res && S.res.ok;
+  if (!S.twin) startProblem(S.id, true);
+  else if (solved) goNext();
+  else startProblem(S.id, true);
+}
+
+// =========================================================
+// Rule notes
+// =========================================================
+const RULES = [
+  { id: 'rstep', t: '생각 순서 4단계', rule: '① 무엇을 구하나요? ② 조건 찾기 ③ 후보 써서 확인 ④ 마지막 점검', why: '답이 바로 떠오르지 않을 때 쓰는 순서예요. 문제를 처음부터 다시 읽고, 답의 모양과 조건부터 정하면 어려운 문제도 작게 나뉘어요.', ex: [] },
+  { id: 'r2', t: '2의 배수', rule: '일의 자리 숫자가 <mark>0, 2, 4, 6, 8</mark>이면 2의 배수예요.', why: '10, 20, 30처럼 십의 자리 위쪽은 모두 10의 묶음이에요. 10은 2로 나누어떨어지니까 일의 자리만 보면 돼요. 예를 들어 346 = 340 + 6이고, 340은 2의 배수라서 남은 6만 보면 돼요.', ex: [346, 1358, 127], k: 'm2' },
+  { id: 'reo', t: '짝수와 홀수', rule: '일의 자리 숫자가 <mark>0, 2, 4, 6, 8</mark>이면 짝수, <mark>1, 3, 5, 7, 9</mark>이면 홀수예요.', why: '짝수는 2의 배수예요. 그래서 2의 배수와 똑같이 일의 자리만 보면 돼요.', ex: [998, 999, 70], k: 'even' },
+  { id: 'r5', t: '5의 배수', rule: '일의 자리 숫자가 <mark>0이나 5</mark>이면 5의 배수예요.', why: '10은 5로 나누어떨어져요. 그래서 2의 배수처럼 일의 자리만 보면 돼요. 475 = 470 + 5예요.', ex: [475, 990, 663], k: 'm5' },
+  { id: 'r10', t: '10의 배수', rule: '일의 자리 숫자가 <mark>0</mark>이면 10의 배수예요.', why: '10의 배수는 10씩 묶음으로만 되어 있어서 일의 자리에 남는 수가 없어요.', ex: [260, 1000, 105], k: 'm10' },
+  { id: 'r4', t: '4의 배수', rule: '끝의 두 자리 수가 <mark>00이거나 4의 배수</mark>이면 4의 배수예요.', why: '100 = 4 × 25라서 100, 200, 300 같은 수는 모두 4로 나누어떨어져요. 그래서 백의 자리 위쪽은 신경 쓰지 않고 끝의 두 자리만 보면 돼요. 1356 = 1300 + 56이고, 56 = 4 × 14예요.', ex: [1356, 7520, 7512, 950], k: 'm4', grid: true },
+  { id: 'r3', t: '3의 배수', rule: '각 자리 숫자를 모두 더한 수가 <mark>3의 배수</mark>이면 3의 배수예요.', why: '10 = 9 + 1, 100 = 99 + 1이에요. 9와 99는 3으로 나누어떨어지니까 자리마다 1씩만 남아요. 그래서 213은 2 + 1 + 3 = 6만 보면 돼요. 6이 3의 배수라서 213도 3의 배수예요.', ex: [213, 996, 512], k: 'm3' },
+  { id: 'r9', t: '9의 배수', rule: '각 자리 숫자를 모두 더한 수가 <mark>9의 배수</mark>이면 9의 배수예요.', why: '3의 배수와 이유가 같아요. 9와 99는 9로도 나누어떨어져요. 그리고 9의 배수는 모두 3의 배수이지만, 3의 배수가 모두 9의 배수는 아니에요. 12는 3의 배수이지만 9의 배수가 아니에요.', ex: [3456, 405, 12], k: 'm9' },
+  { id: 'r6', t: '6의 배수', rule: '<mark>짝수이면서 3의 배수</mark>이면 6의 배수예요.', why: '6 = 2 × 3이에요. 그래서 2로도 나누어떨어지고 3으로도 나누어떨어져야 해요. 두 조건을 모두 확인해요.', ex: [522, 742, 435], k: 'm6' },
+  { id: 'rmake', t: '가장 큰 수, 가장 작은 수 만들기', rule: '가장 큰 수는 <mark>큰 숫자를 앞자리부터</mark>, 가장 작은 수는 <mark>작은 숫자를 앞자리부터</mark> 놓아요. 0은 맨 앞자리에 올 수 없어요.', why: '앞자리 숫자가 클수록 수가 커요. 조건이 있으면 가장 큰 수부터 차례로 만들어 보고, 조건에 맞는 첫 번째 수를 골라요.', ex: [] },
+];
+const TEST_KEYS = ['m2', 'm3', 'm4', 'm5', 'm6', 'm9', 'm10'];
+function openRules(focus) {
+  ovEl.innerHTML = `<div class="ov" role="dialog" aria-label="규칙 노트">
+    <header class="ov-top"><h2 class="display">규칙 노트</h2><button class="icon-btn" data-act="close">${I.x} 닫기</button></header>
+    <div class="rules-wrap">
+      <nav class="rule-nav">${RULES.map(r => `<button data-act="rule-go" data-rule="${r.id}">${r.t}</button>`).join('')}<button data-act="rule-go" data-rule="rtest">수 넣어 확인하기</button></nav>
+      <article class="sheet note" id="note">
+        ${RULES.map(r => `<section id="rule-${r.id}"><h3>${r.t}</h3><p class="rule">${r.rule}</p><div class="why"><b>왜 그럴까요?</b>${r.why}</div>
+          ${r.k ? `<div class="ex">${r.ex.map(n => { const e = E.explain(r.k, n); return `<span>${n} ${e.ok ? '✓' : '✗'}</span>`; }).join('')}</div>` : ''}
+          ${r.grid ? `<p class="rule" style="font-size:17px;margin-top:14px">끝의 두 자리가 이 수 중 하나면 4의 배수예요.</p><div class="grid4">${Array.from({ length: 25 }, (_, i) => `<span>${String(i * 4).padStart(2, '0')}</span>`).join('')}</div>` : ''}</section>`).join('')}
+        <section id="rule-rtest"><h3>수 넣어 확인하기</h3><p class="rule" style="font-size:18px">궁금한 수를 넣으면 규칙마다 확인해 줘요.</p>
+          <div class="tester"><input id="tnum" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="1356" aria-label="확인할 수"></div><ul class="tout" id="tout"></ul></section>
+      </article>
+    </div></div>`;
+  $('#tnum').addEventListener('input', e => {
+    const v = e.target.value.replace(/\D/g, '').slice(0, 6); e.target.value = v;
+    const n = +v;
+    $('#tout').innerHTML = v && n > 0 ? TEST_KEYS.map(k => { const x = E.explain(k, n); return `<li><span class="mk ${x.ok ? 'y' : 'n'}">${x.ok ? '✓' : '✗'}</span><span class="lab">${E.COND[k].label}</span><span>${x.text}</span></li>`; }).join('') : '';
+  });
+  const note = $('#note'), secs = [...note.querySelectorAll('section')];
+  note.addEventListener('scroll', () => {
+    const nr = note.getBoundingClientRect();
+    let cur = secs[0], best = -1;
+    for (const sc of secs) { const r = sc.getBoundingClientRect(), vis = Math.min(r.bottom, nr.bottom) - Math.max(r.top, nr.top); if (vis > best) { best = vis; cur = sc; } }
+    const id = cur.id.slice(5);
+    document.querySelectorAll('.rule-nav button').forEach(b => b.classList.toggle('on', b.dataset.rule === id));
+  }, { passive: true });
+  if (focus) goRule(focus);
+}
+function goRule(id) {
+  const el = document.getElementById('rule-' + id); if (!el) return;
+  document.querySelectorAll('.rule-nav button').forEach(b => b.classList.toggle('on', b.dataset.rule === id));
+  el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+// =========================================================
+// Parent view
+// =========================================================
+const KIND_ADVICE = {
+  format: ['무엇을 구하는지 놓칩니다', '답의 모양(몇 자리 수인지, 숫자 하나인지)을 틀리는 일이 많습니다. 풀기 전에 "답은 어떤 모양이야?"라고 먼저 말하게 해 주세요.'],
+  cond: ['조건 하나를 놓치거나 배수 규칙이 헷갈립니다', '조건마다 따로 확인하는 연습이 필요합니다. 문제를 읽을 때 조건에 밑줄을 긋고, 답을 낸 뒤 조건 수만큼 체크하게 해 주세요.'],
+  opt: ['답을 하나 찾으면 바로 멈춥니다', '"가장 큰 수"를 찾을 때 처음 찾은 답에서 멈추는 습관이 보입니다. "더 큰 수는 없을까?"라고 한 번 더 물어봐 주세요.'],
+  count: ['빠짐없이 세는 것을 어려워합니다', '후보를 차례대로 모두 쓰고 나서 세는 습관이 필요합니다.'],
+  choice: ['공통점을 모든 수에 대어 보지 않습니다', '설명 하나를 고르면 모든 수에 맞는지 하나씩 확인하게 해 주세요.'],
+};
+function openParent() {
+  const st = store.stats, recs = store.probs;
+  const ids = E.DEFS.map(d => d.id);
+  const doneN = ids.filter(isDone).length, solvedN = ids.filter(id => recs[id] && recs[id].solved).length;
+  const firstN = ids.filter(id => recs[id] && recs[id].first).length;
+  const twinT = ids.filter(id => recs[id] && recs[id].twinTries).length, twinOK = ids.filter(id => recs[id] && recs[id].twinOK).length;
+  const kinds = Object.entries(st.kinds).sort((a, b) => b[1] - a[1]);
+  const insights = kinds.slice(0, 2).filter(([, n]) => n > 0).map(([k, n]) => `<div class="insight"><b>${KIND_ADVICE[k][0]} (${n}회)</b>${KIND_ADVICE[k][1]}</div>`).join('');
+  const readParts = [st.askMiss && `'무엇을 구하나요?' 단계에서 ${st.askMiss}번`, st.condMiss && `'조건 찾기' 단계에서 ${st.condMiss}번`].filter(Boolean);
+  const readNote = readParts.length || st.reveal ? `<div class="insight"><b>문제 읽기 단계</b>${readParts.length ? `${readParts.join(', ')} 다시 읽었습니다.` : ''}${st.reveal ? ` 조건 ${st.reveal}개는 도움을 받아 찾았습니다.` : ''}</div>` : '';
+  ovEl.innerHTML = `<div class="ov" role="dialog" aria-label="보호자 화면">
+    <header class="ov-top"><h2 class="display">보호자 화면</h2><button class="icon-btn" data-act="close">${I.x} 닫기</button></header>
+    <article class="sheet parent ov-body">
+      <h3>한눈에 보기</h3>
+      <ul class="summary">
+        ${doneN ? `<li>50문제 중 <b>${doneN}</b>문제를 쌍둥이 문제까지 끝냈습니다.</li>` : ''}
+        <li>${solvedN ? `원래 문제는 <b>${solvedN}</b>문제를 맞혔습니다.${firstN ? ` 그중 <b>${firstN}</b>문제는 첫 도전에 맞혔습니다.` : ''}` : '원래 문제는 아직 맞힌 것이 없습니다.'}</li>
+        <li>${twinT ? `쌍둥이 문제는 ${twinT}문제에 도전해 <b>${twinOK}</b>문제를 맞혔습니다.` : '쌍둥이 문제는 아직 풀지 않았습니다.'}</li>
+        <li>${st.hints ? `힌트는 모두 <b>${st.hints}</b>번 봤습니다.` : '힌트는 아직 보지 않았습니다.'}</li>
+      </ul>
+      <h3>어디에서 막히나요?</h3>
+      ${insights || readNote ? insights + readNote : '<p>아직 기록이 충분하지 않습니다. 몇 문제를 더 풀면 자주 막히는 지점을 보여 드립니다.</p>'}
+      <h3>문제별 기록</h3>
+      <table class="ptable"><thead><tr><th>문제</th><th>상태</th><th>시도</th><th>힌트</th><th>읽기 실수</th><th>풀이 봄</th><th>쌍둥이</th></tr></thead><tbody>
+      ${E.DEFS.filter(d => recs[d.id] && status(d.id) !== 'new').map(d => { const r = recs[d.id]; return `<tr><td>${d.id}</td><td>${ST_LABEL[status(d.id)]}</td><td>${r.tries}</td><td>${r.hints}</td><td>${r.askMiss + r.condMiss}</td><td>${r.sol ? '예' : '아니요'}</td><td>${r.twinOK ? '성공' : r.twinTries ? '도전 중' : '아직'}</td></tr>`; }).join('') || '<tr><td colspan="7">아직 푼 문제가 없습니다.</td></tr>'}
+      </tbody></table>
+      <h3>설정</h3>
+      <label class="switch"><input type="checkbox" id="readStep" ${store.settings.readStep ? 'checked' : ''}> 문제 읽기 단계('무엇을 구하나요?'와 '조건 찾기')를 매번 거칩니다.</label>
+      <p style="color:var(--ink-2);margin-bottom:14px">생각 순서가 습관이 되면 끄셔도 됩니다. 끄면 조건이 처음부터 표시됩니다.</p>
+      <button class="btn ghost ink" data-act="reset" id="resetBtn">기록 모두 지우기</button>
+    </article></div>`;
+  $('#readStep').addEventListener('change', e => { store.settings.readStep = e.target.checked; save(); });
+}
+
+// =========================================================
+// Events
+// =========================================================
+function closeOverlay() { ovEl.innerHTML = ''; }
+let resetArmed = false;
+const ACT = {
+  home: () => renderHome(),
+  unit: b => renderUnit(b.dataset.u),
+  start: b => startProblem(b.dataset.id),
+  rules: () => openRules(S && S.prob ? S.prob.rules[0] : null),
+  rule: b => openRules(b.dataset.rule),
+  'rule-go': b => goRule(b.dataset.rule),
+  close: () => { closeOverlay(); if (!S || !document.getElementById('q')) renderHome(); },
+  ask: b => onAsk(+b.dataset.i),
+  seg: b => onSeg(+b.dataset.i, b),
+  reveal: () => onReveal(),
+  key: b => { const inp = S.prob.input, max = inp.slots || inp.max || 4; if (S.input.length < max) { S.snap = S.input.length; S.input += b.dataset.k; renderA(); } },
+  del: () => { S.input = S.input.slice(0, -1); renderA(); },
+  toggle: b => { const k = +b.dataset.k; S.input.has(k) ? S.input.delete(k) : S.input.add(k); renderA(); },
+  choose: b => { S.input = +b.dataset.i; renderA(); },
+  submit: () => onSubmit(),
+  retry: () => { S.view = 'input'; S.input = initInput(S.prob); renderAll(); },
+  hint: () => onHint(),
+  solution: () => openSolution(),
+  twin: () => startProblem(S.id, true),
+  next: () => goNext(),
+  'sol-next': () => { SOL++; renderSolution(); },
+  'sol-prev': () => { SOL--; renderSolution(); },
+  'sol-done': () => solutionDone(),
+  tool: b => { document.querySelectorAll('.tool[data-act="tool"]').forEach(t => t.classList.remove('on')); b.classList.add('on'); pad.tool = b.dataset.tool; if (b.dataset.color) pad.color = b.dataset.color; },
+  undo: () => pad.undo(),
+  clear: () => pad.clear(),
+  reset: b => {
+    if (!resetArmed) { resetArmed = true; b.textContent = '한 번 더 누르면 모든 기록이 지워집니다'; setTimeout(() => { resetArmed = false; if (b.isConnected) b.textContent = '기록 모두 지우기'; }, 4000); return; }
+    localStorage.removeItem(KEY); store = loadStore(); resetArmed = false; closeOverlay(); renderHome();
+  },
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const f = ACT[b.dataset.act]; if (f) f(b);
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.seg.tap')) { e.preventDefault(); e.target.click(); }
+  if (e.key === 'Escape' && ovEl.innerHTML) ACT.close();
+});
+// press-and-hold gate for the parent view
+let holdT = null;
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-hold]'); if (!b) return;
+  b.classList.add('holding');
+  holdT = setTimeout(() => { b.classList.remove('holding'); holdT = null; openParent(); }, 1200);
+});
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { if (holdT) { clearTimeout(holdT); holdT = null; } document.querySelectorAll('.holding').forEach(x => x.classList.remove('holding')); }, true));
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+renderHome();
+</script>
+</body>
+</html>

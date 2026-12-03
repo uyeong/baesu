@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T07:03:59.402631+00:00",
+  "title": "Design System: 생각하는 배수",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "neutral",
+        "displayName": "Chalkboard Green",
+        "canonical": "#1E4A3B",
+        "oklch": "oklch(37.3% 0.056 168)",
+        "tonalRamp": [
+          "#001207",
+          "#002C1F",
+          "#1D493A",
+          "#3C6858",
+          "#5C8877",
+          "#7DAA98",
+          "#A2D0BD",
+          "#CBFBE8"
+        ]
+      },
+      "board-hi": {
+        "role": "neutral",
+        "displayName": "Raised Board",
+        "canonical": "#26584A",
+        "oklch": "oklch(42.1% 0.059 173)",
+        "tonalRamp": [
+          "#001208",
+          "#002D21",
+          "#164A3C",
+          "#37695A",
+          "#57897A",
+          "#78AB9B",
+          "#9DD1C0",
+          "#C7FCEA"
+        ]
+      },
+      "board-lo": {
+        "role": "neutral",
+        "displayName": "Recessed Board",
+        "canonical": "#163A2E",
+        "oklch": "oklch(31.8% 0.047 169)",
+        "tonalRamp": [
+          "#001108",
+          "#052B20",
+          "#24483B",
+          "#426659",
+          "#628778",
+          "#82A899",
+          "#A7CEBF",
+          "#D1F9E9"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk White",
+        "canonical": "#F4F1E8",
+        "oklch": "oklch(95.8% 0.012 92)",
+        "tonalRamp": [
+          "#0D0B06",
+          "#26241D",
+          "#424038",
+          "#605D56",
+          "#807D75",
+          "#A19E96",
+          "#C7C4BB",
+          "#F1EEE5"
+        ]
+      },
+      "chalk-2": {
+        "role": "neutral",
+        "displayName": "Faded Chalk",
+        "canonical": "#C9DDD1",
+        "oklch": "oklch(87.9% 0.027 160)",
+        "tonalRamp": [
+          "#020F07",
+          "#18281F",
+          "#34443B",
+          "#516358",
+          "#708278",
+          "#91A499",
+          "#B6CABE",
+          "#E0F4E8"
+        ]
+      },
+      "chalk-3": {
+        "role": "neutral",
+        "displayName": "Dusty Chalk",
+        "canonical": "#9DBBAB",
+        "oklch": "oklch(76.5% 0.040 162)",
+        "tonalRamp": [
+          "#001006",
+          "#102A1E",
+          "#2C4639",
+          "#496557",
+          "#688576",
+          "#89A797",
+          "#AECDBC",
+          "#D8F7E6"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cream Paper",
+        "canonical": "#F7F3E8",
+        "oklch": "oklch(96.4% 0.015 90)",
+        "tonalRamp": [
+          "#0E0B05",
+          "#27241C",
+          "#434037",
+          "#615D54",
+          "#817D73",
+          "#A29E94",
+          "#C8C4B9",
+          "#F2EEE3"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Worn Paper",
+        "canonical": "#EFE8D7",
+        "oklch": "oklch(93.2% 0.024 88)",
+        "tonalRamp": [
+          "#0F0B02",
+          "#292317",
+          "#453F31",
+          "#635D4F",
+          "#837D6D",
+          "#A49E8E",
+          "#CAC4B3",
+          "#F5EEDD"
+        ]
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Ruled Line",
+        "canonical": "#DDD4C0",
+        "oklch": "oklch(87.2% 0.029 87)",
+        "tonalRamp": [
+          "#100A01",
+          "#2A2313",
+          "#463F2E",
+          "#655D4B",
+          "#857C6A",
+          "#A69E8B",
+          "#CCC3B0",
+          "#F7EED9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Pencil Ink",
+        "canonical": "#1F2420",
+        "oklch": "oklch(25.4% 0.010 151)",
+        "tonalRamp": [
+          "#080C09",
+          "#202621",
+          "#3C413D",
+          "#5A5F5B",
+          "#797F7A",
+          "#9AA09B",
+          "#BFC6C1",
+          "#EAF1EB"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4E574F",
+        "oklch": "oklch(44.6% 0.017 148)",
+        "tonalRamp": [
+          "#060D07",
+          "#1E261F",
+          "#3A423B",
+          "#576058",
+          "#778078",
+          "#98A299",
+          "#BDC7BE",
+          "#E7F2E8"
+        ]
+      },
+      "chalk-yellow": {
+        "role": "primary",
+        "displayName": "Chalk Yellow",
+        "canonical": "#FFD84D",
+        "oklch": "oklch(89.2% 0.157 93)",
+        "tonalRamp": [
+          "#200000",
+          "#3E1900",
+          "#5C3800",
+          "#7C5700",
+          "#9E7800",
+          "#C09A00",
+          "#E7C02D",
+          "#FFEB63"
+        ]
+      },
+      "yellow-ink": {
+        "role": "primary",
+        "displayName": "Yellow Ink",
+        "canonical": "#2B2614",
+        "oklch": "oklch(26.9% 0.031 94)",
+        "tonalRamp": [
+          "#0F0B00",
+          "#292412",
+          "#45402D",
+          "#635E4A",
+          "#837D69",
+          "#A49F89",
+          "#CAC4AE",
+          "#F5EFD8"
+        ]
+      },
+      "chalk-pink": {
+        "role": "secondary",
+        "displayName": "Chalk Pink",
+        "canonical": "#FF9DB0",
+        "oklch": "oklch(80.1% 0.118 8)",
+        "tonalRamp": [
+          "#2B0004",
+          "#4D0019",
+          "#701B34",
+          "#933C51",
+          "#B75D70",
+          "#DC7E91",
+          "#FFA3B6",
+          "#FFCDE0"
+        ]
+      },
+      "pink-ink": {
+        "role": "secondary",
+        "displayName": "Deep Pink Ink",
+        "canonical": "#A32D4C",
+        "oklch": "oklch(48.7% 0.154 10)",
+        "tonalRamp": [
+          "#330001",
+          "#570013",
+          "#7C002D",
+          "#A12B4A",
+          "#C64E69",
+          "#ED7189",
+          "#FF97AE",
+          "#FFC1D8"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Mint Chalk",
+        "canonical": "#86DDAE",
+        "oklch": "oklch(83.0% 0.108 159)",
+        "tonalRamp": [
+          "#001600",
+          "#00320E",
+          "#00502A",
+          "#067047",
+          "#389166",
+          "#5CB386",
+          "#83DAAB",
+          "#ADFFD5"
+        ]
+      },
+      "ok-ink": {
+        "role": "secondary",
+        "displayName": "Correct Ink",
+        "canonical": "#1B7347",
+        "oklch": "oklch(49.3% 0.108 156)",
+        "tonalRamp": [
+          "#001500",
+          "#00310A",
+          "#004F26",
+          "#156F43",
+          "#3E9062",
+          "#61B282",
+          "#87D9A7",
+          "#B2FFD1"
+        ]
+      },
+      "sky-chalk": {
+        "role": "tertiary",
+        "displayName": "Sky Chalk",
+        "canonical": "#93D2F6",
+        "oklch": "oklch(83.4% 0.082 234)",
+        "tonalRamp": [
+          "#000C27",
+          "#002845",
+          "#004664",
+          "#256585",
+          "#4885A7",
+          "#69A7CA",
+          "#8FCDF1",
+          "#B8F8FF"
+        ]
+      },
+      "magnet-red": {
+        "role": "tertiary",
+        "displayName": "Magnet Red",
+        "canonical": "#E4483B",
+        "oklch": "oklch(62.1% 0.195 29)",
+        "tonalRamp": [
+          "#3E0000",
+          "#640000",
+          "#8B0000",
+          "#B10407",
+          "#D93D31",
+          "#FF6353",
+          "#FF8B78",
+          "#FFB6A1"
+        ]
+      },
+      "magnet-blue": {
+        "role": "tertiary",
+        "displayName": "Magnet Blue",
+        "canonical": "#2D7FD3",
+        "oklch": "oklch(59.0% 0.150 252)",
+        "tonalRamp": [
+          "#000047",
+          "#001B69",
+          "#003D8B",
+          "#005DAF",
+          "#2D7FD3",
+          "#52A2F9",
+          "#78C9FF",
+          "#A2F4FF"
+        ]
+      },
+      "magnet-yellow": {
+        "role": "tertiary",
+        "displayName": "Magnet Yellow",
+        "canonical": "#F2B230",
+        "oklch": "oklch(80.3% 0.153 80)",
+        "tonalRamp": [
+          "#280000",
+          "#470D00",
+          "#682F00",
+          "#894F00",
+          "#AC6F00",
+          "#D09100",
+          "#F8B738",
+          "#FFE26A"
+        ]
+      },
+      "magnet-green": {
+        "role": "tertiary",
+        "displayName": "Magnet Green",
+        "canonical": "#2F9A62",
+        "oklch": "oklch(61.2% 0.129 156)",
+        "tonalRamp": [
+          "#001700",
+          "#003302",
+          "#00521F",
+          "#00723D",
+          "#26935C",
+          "#4FB67C",
+          "#78DDA1",
+          "#A3FFCA"
+        ]
+      },
+      "magnet-purple": {
+        "role": "tertiary",
+        "displayName": "Magnet Purple",
+        "canonical": "#8C5BD6",
+        "oklch": "oklch(58.3% 0.182 299)",
+        "tonalRamp": [
+          "#1D004B",
+          "#35006D",
+          "#50128F",
+          "#6E3AB3",
+          "#8E5DD8",
+          "#AF80FE",
+          "#D5A6FF",
+          "#FFD1FF"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Chalk Edge",
+        "canonical": "rgba(244,241,232,.34)",
+        "tonalRamp": [
+          "#0D0B06",
+          "#26241D",
+          "#424038",
+          "#605D56",
+          "#807D75",
+          "#A19E96",
+          "#C7C4BB",
+          "#F1EEE5"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Chalk Hairline",
+        "canonical": "rgba(244,241,232,.14)",
+        "tonalRamp": [
+          "#0D0B06",
+          "#26241D",
+          "#424038",
+          "#605D56",
+          "#807D75",
+          "#A19E96",
+          "#C7C4BB",
+          "#F1EEE5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home title only (64px Jua)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Problem number, tile numbers, sheet number boxes."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Screen titles, keys, slots, chalk-written solution lines, unit counts."
+      },
+      "problem": {
+        "displayName": "Problem",
+        "purpose": "Problem sentence on the paper sheet; never below 22px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Tray copy, checks, hints, explanations; tabular numerals."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Step pills, chips, legends, table headers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper",
+        "value": "0 2px 3px rgba(0,0,0,.18), 0 10px 24px rgba(0,0,0,.16)",
+        "purpose": "Problem sheet and paper panes on the board."
+      },
+      {
+        "name": "paper-tile",
+        "value": "0 2px 3px rgba(0,0,0,.18), 0 8px 18px rgba(0,0,0,.14)",
+        "purpose": "Problem tiles in the unit grid."
+      },
+      {
+        "name": "button-raised",
+        "value": "0 2px 3px rgba(0,0,0,.22), 0 8px 18px rgba(0,0,0,.18)",
+        "purpose": "Yellow primary button only."
+      },
+      {
+        "name": "magnet-lip",
+        "value": "inset 0 -4px 0 rgba(0,0,0,.18), 0 2px 4px rgba(0,0,0,.28)",
+        "purpose": "Keypad keys; the inset edge is the magnet's thickness. Pressed: inset 0 -2px 0, 0 1px 2px."
+      },
+      {
+        "name": "magnet-badge",
+        "value": "inset 0 -4px 0 rgba(0,0,0,.18), 0 3px 6px rgba(0,0,0,.3)",
+        "purpose": "Unit magnets."
+      },
+      {
+        "name": "pin",
+        "value": "inset 0 -3px 0 rgba(0,0,0,.2), 0 2px 3px rgba(0,0,0,.3)",
+        "purpose": "Corner magnet pins on sheets."
+      },
+      {
+        "name": "slot-well",
+        "value": "inset 0 2px 0 rgba(0,0,0,.08)",
+        "purpose": "Answer slot well."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Shared exponential ease-out for all transitions and keyframes."
+      },
+      {
+        "name": "press",
+        "value": "transform .12s",
+        "purpose": "2px downward press on buttons and keys."
+      },
+      {
+        "name": "snap",
+        "value": ".38s; 0% scale(1.28) rotate(-6deg) yellow, 60% scale(.96), 100% none",
+        "purpose": "Signature: a digit snaps into an answer slot; toggle keys turning on."
+      },
+      {
+        "name": "chalk-underline",
+        "value": "background-size 0 to 100% over .45s",
+        "purpose": "Found condition yellow band growing under the text."
+      },
+      {
+        "name": "chalk-write",
+        "value": "clip-path inset(0 100% 0 0) to inset(0) over .5s, .18s stagger",
+        "purpose": "Solution lines written onto the board."
+      },
+      {
+        "name": "pop",
+        "value": "scale(.7) opacity 0 to rest, .4s",
+        "purpose": "Found-condition chip appearing."
+      },
+      {
+        "name": "overlay-in",
+        "value": "translateY(12px) opacity 0 to rest, .35s",
+        "purpose": "Full-screen overlays."
+      },
+      {
+        "name": "dust",
+        "value": "22 particles, .9s, yellow/pink/sky/chalk",
+        "purpose": "Chalk-dust burst on a correct answer; removed under reduced motion."
+      },
+      {
+        "name": "hold",
+        "value": "width 0 to 100%, 1.2s linear",
+        "purpose": "Press-and-hold gate progress bar to the parent view."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "portrait",
+        "value": "(orientation: portrait)"
+      },
+      {
+        "name": "narrow-landscape",
+        "value": "(max-width: 1000px) and (orientation: landscape)"
+      },
+      {
+        "name": "short-landscape",
+        "value": "(orientation: landscape) and (max-height: 900px)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Chalk-yellow raised button; one primary action per tray or footer.",
+      "html": "<div class=\"ds-wrap\"><button class=\"ds-btn-primary\">다시 풀어 볼게요</button> <button class=\"ds-btn-primary\" disabled>답 확인하기</button></div>",
+      "css": ":host{--board:#1E4A3B;--board-hi:#26584A;--board-lo:#163A2E;--edge:rgba(244,241,232,.34);--hair:rgba(244,241,232,.14);--chalk:#F4F1E8;--chalk-2:#C9DDD1;--chalk-3:#9DBBAB;--paper:#F7F3E8;--paper-2:#EFE8D7;--paper-line:#DDD4C0;--ink:#1F2420;--ink-2:#4E574F;--yellow:#FFD84D;--yellow-ink:#2B2614;--pink:#FF9DB0;--mint:#86DDAE;--m0:#E4483B;--m1:#2D7FD3;--m2:#F2B230;--m3:#2F9A62;--m4:#8C5BD6;--display:'Jua','Apple SD Gothic Neo',sans-serif;--body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-wrap{background:var(--board);padding:20px;font-family:var(--body);color:var(--chalk);display:flex;gap:10px} .ds-btn-primary{min-height:56px;padding:0 22px;border:0;border-radius:14px;font:700 19px var(--body);background:var(--yellow);color:var(--yellow-ink);box-shadow:0 2px 3px rgba(0,0,0,.22),0 8px 18px rgba(0,0,0,.18);cursor:pointer;transition:transform .12s var(--ease)} .ds-btn-primary:active:not([disabled]){transform:translateY(2px)} .ds-btn-primary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px} .ds-btn-primary[disabled]{background:transparent;color:var(--chalk-3);box-shadow:inset 0 0 0 2px var(--hair);cursor:default}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Chalk-outlined secondary action on the board, with an authored SVG icon.",
+      "html": "<div class=\"ds-wrap\"><button class=\"ds-btn-ghost\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6\"/><path d=\"M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z\"/></svg>힌트</button></div>",
+      "css": ":host{--board:#1E4A3B;--board-hi:#26584A;--board-lo:#163A2E;--edge:rgba(244,241,232,.34);--hair:rgba(244,241,232,.14);--chalk:#F4F1E8;--chalk-2:#C9DDD1;--chalk-3:#9DBBAB;--paper:#F7F3E8;--paper-2:#EFE8D7;--paper-line:#DDD4C0;--ink:#1F2420;--ink-2:#4E574F;--yellow:#FFD84D;--yellow-ink:#2B2614;--pink:#FF9DB0;--mint:#86DDAE;--m0:#E4483B;--m1:#2D7FD3;--m2:#F2B230;--m3:#2F9A62;--m4:#8C5BD6;--display:'Jua','Apple SD Gothic Neo',sans-serif;--body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-wrap{background:var(--board);padding:20px;font-family:var(--body);color:var(--chalk);} .ds-btn-ghost{min-height:56px;padding:0 22px;border-radius:14px;border:2px solid var(--edge);background:none;color:var(--chalk);font:700 19px var(--body);display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s var(--ease)} .ds-btn-ghost svg{width:22px;height:22px;color:var(--yellow)} .ds-btn-ghost:active{transform:translateY(2px);background:var(--hair)} .ds-btn-ghost:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}"
+    },
+    {
+      "name": "Step Strip",
+      "kind": "nav",
+      "refersTo": "step-pill",
+      "description": "Fixed four-step routine strip; done, now (yellow), upcoming.",
+      "html": "<div class=\"ds-wrap\"><ol class=\"ds-steps\"><li class=\"done\"><span>1</span>무엇을 구하나요?</li><li class=\"done\"><span>2</span>조건 찾기</li><li class=\"now\"><span>3</span>후보 써서 확인</li><li><span>4</span>마지막 점검</li></ol></div>",
+      "css": ":host{--board:#1E4A3B;--board-hi:#26584A;--board-lo:#163A2E;--edge:rgba(244,241,232,.34);--hair:rgba(244,241,232,.14);--chalk:#F4F1E8;--chalk-2:#C9DDD1;--chalk-3:#9DBBAB;--paper:#F7F3E8;--paper-2:#EFE8D7;--paper-line:#DDD4C0;--ink:#1F2420;--ink-2:#4E574F;--yellow:#FFD84D;--yellow-ink:#2B2614;--pink:#FF9DB0;--mint:#86DDAE;--m0:#E4483B;--m1:#2D7FD3;--m2:#F2B230;--m3:#2F9A62;--m4:#8C5BD6;--display:'Jua','Apple SD Gothic Neo',sans-serif;--body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-wrap{background:var(--board);padding:20px;font-family:var(--body);color:var(--chalk);} .ds-steps{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap} .ds-steps li{display:flex;align-items:center;gap:6px;font:600 15px var(--body);padding:8px 13px 8px 9px;border-radius:999px;border:1.5px solid var(--edge);color:var(--chalk-2);white-space:nowrap} .ds-steps span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--hair)} .ds-steps li.done{color:var(--chalk);background:var(--hair);border-color:transparent} .ds-steps li.now{background:var(--yellow);border-color:var(--yellow);color:var(--yellow-ink)} .ds-steps li.now span{background:rgba(43,38,20,.14)}"
+    },
+    {
+      "name": "Paper Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Cream problem sheet pinned by two magnets; found conditions get the yellow chalk band.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-sheet\"><i class=\"ds-pin l\"></i><i class=\"ds-pin r\"></i><p class=\"ds-q\"><span class=\"ds-seg found\">3의 배수</span>이면서 <span class=\"ds-seg found\">짝수</span>인 수 중에서 <span class=\"ds-seg tap\">가장 큰</span> <span class=\"ds-seg tap\">세 자리 수</span>는 무엇일까요?</p></div></div>",
+      "css": ":host{--board:#1E4A3B;--board-hi:#26584A;--board-lo:#163A2E;--edge:rgba(244,241,232,.34);--hair:rgba(244,241,232,.14);--chalk:#F4F1E8;--chalk-2:#C9DDD1;--chalk-3:#9DBBAB;--paper:#F7F3E8;--paper-2:#EFE8D7;--paper-line:#DDD4C0;--ink:#1F2420;--ink-2:#4E574F;--yellow:#FFD84D;--yellow-ink:#2B2614;--pink:#FF9DB0;--mint:#86DDAE;--m0:#E4483B;--m1:#2D7FD3;--m2:#F2B230;--m3:#2F9A62;--m4:#8C5BD6;--display:'Jua','Apple SD Gothic Neo',sans-serif;--body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-wrap{background:var(--board);padding:20px;font-family:var(--body);color:var(--chalk);} .ds-sheet{position:relative;background:var(--paper);color:var(--ink);border-radius:8px;padding:30px 28px 22px;box-shadow:0 2px 3px rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.16)} .ds-pin{position:absolute;top:10px;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 2px 3px rgba(0,0,0,.3)} .ds-pin.l{left:14px;background:var(--m0)} .ds-pin.r{right:14px;background:var(--m1)} .ds-q{margin:0;font:600 24px/1.85 var(--body);letter-spacing:-.01em;word-break:keep-all} .ds-seg{border-radius:6px;background-image:linear-gradient(var(--yellow),var(--yellow));background-repeat:no-repeat;background-position:0 92%;background-size:0 38%;transition:background-size .45s var(--ease);-webkit-box-decoration-break:clone;box-decoration-break:clone} .ds-seg.found{background-size:100% 38%} .ds-seg.tap{cursor:pointer;border-bottom:2px dotted rgba(31,36,32,.32)} .ds-seg.tap:active,.ds-seg.tap:hover{background-color:rgba(31,36,32,.08)}"
+    },
+    {
+      "name": "Magnet Keypad and Slots",
+      "kind": "custom",
+      "refersTo": "magnet-key",
+      "description": "Five-color magnet keys that snap digits into paper answer slots.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-slots\"><span class=\"ds-slot\">9</span><span class=\"ds-slot\">9</span><span class=\"ds-slot cur\"></span></div><div class=\"ds-keys\"><button class=\"ds-key k0\">1</button><button class=\"ds-key k1\">2</button><button class=\"ds-key k2\">3</button><button class=\"ds-key k3\">4</button><button class=\"ds-key k4\">5</button><button class=\"ds-key k0\">6</button><button class=\"ds-key k1\">7</button><button class=\"ds-key k2\">8</button><button class=\"ds-key k3\">9</button><button class=\"ds-key k4\">0</button></div></div>",
+      "css": ":host{--board:#1E4A3B;--board-hi:#26584A;--board-lo:#163A2E;--edge:rgba(244,241,232,.34);--hair:rgba(244,241,232,.14);--chalk:#F4F1E8;--chalk-2:#C9DDD1;--chalk-3:#9DBBAB;--paper:#F7F3E8;--paper-2:#EFE8D7;--paper-line:#DDD4C0;--ink:#1F2420;--ink-2:#4E574F;--yellow:#FFD84D;--yellow-ink:#2B2614;--pink:#FF9DB0;--mint:#86DDAE;--m0:#E4483B;--m1:#2D7FD3;--m2:#F2B230;--m3:#2F9A62;--m4:#8C5BD6;--display:'Jua','Apple SD Gothic Neo',sans-serif;--body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-wrap{background:var(--board);padding:20px;font-family:var(--body);color:var(--chalk);background:var(--board-lo);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px} .ds-slots{display:flex;gap:10px} .ds-slot{width:62px;height:72px;border-radius:10px;background:var(--paper);color:var(--ink);font:400 46px var(--display);display:grid;place-items:center;box-shadow:inset 0 2px 0 rgba(0,0,0,.08)} .ds-slot.cur{outline:3px solid var(--yellow);outline-offset:2px} .ds-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:10px} .ds-key{height:60px;border:0;border-radius:12px;font:400 32px var(--display);color:#fff;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.28);transition:transform .1s var(--ease),box-shadow .1s} .ds-key:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.28)} .ds-key:focus-visible{outline:3px solid var(--yellow);outline-offset:3px} .k0{background:var(--m0)} .k1{background:var(--m1)} .k2{background:var(--m2);color:var(--yellow-ink)} .k3{background:var(--m3)} .k4{background:var(--m4)}"
+    },
+    {
+      "name": "Options and Found Chips",
+      "kind": "chip",
+      "refersTo": "option-selected",
+      "description": "Outlined chalk options (yellow when selected, pink strike when eliminated) and found-condition chips.",
+      "html": "<div class=\"ds-wrap\"><button class=\"ds-opt sel\">가장 큰 수 하나</button><button class=\"ds-opt\" disabled>가장 작은 수 하나</button><div class=\"ds-found\"><span class=\"ds-fchip on\">3의 배수</span><span class=\"ds-fchip on\">짝수</span><span class=\"ds-fchip off\">?</span></div></div>",
+      "css": ":host{--board:#1E4A3B;--board-hi:#26584A;--board-lo:#163A2E;--edge:rgba(244,241,232,.34);--hair:rgba(244,241,232,.14);--chalk:#F4F1E8;--chalk-2:#C9DDD1;--chalk-3:#9DBBAB;--paper:#F7F3E8;--paper-2:#EFE8D7;--paper-line:#DDD4C0;--ink:#1F2420;--ink-2:#4E574F;--yellow:#FFD84D;--yellow-ink:#2B2614;--pink:#FF9DB0;--mint:#86DDAE;--m0:#E4483B;--m1:#2D7FD3;--m2:#F2B230;--m3:#2F9A62;--m4:#8C5BD6;--display:'Jua','Apple SD Gothic Neo',sans-serif;--body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-wrap{background:var(--board);padding:20px;font-family:var(--body);color:var(--chalk);display:flex;flex-direction:column;gap:10px} .ds-opt{min-height:58px;padding:12px 18px;border-radius:12px;border:2px solid var(--edge);background:rgba(244,241,232,.05);color:var(--chalk);font:600 19px var(--body);text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s} .ds-opt:hover,.ds-opt:focus-visible{border-color:var(--chalk-2);outline:none} .ds-opt.sel{border-color:var(--yellow);background:rgba(255,216,77,.14)} .ds-opt[disabled]{opacity:.35;text-decoration:line-through;text-decoration-color:var(--pink);cursor:default} .ds-found{display:flex;gap:8px;flex-wrap:wrap} .ds-fchip{min-height:44px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;font:700 16px var(--body)} .ds-fchip.on{background:var(--yellow);color:var(--yellow-ink)} .ds-fchip.off{border:2px dashed var(--edge);color:var(--chalk-3);min-width:56px;justify-content:center}"
+    },
+    {
+      "name": "Condition Check List",
+      "kind": "custom",
+      "refersTo": "tray",
+      "description": "Per-condition verdict: mint check or pink recheck, always with a sentence.",
+      "html": "<div class=\"ds-wrap\"><ul class=\"ds-checks\"><li class=\"ok\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></i>세 자리 수예요.</li><li class=\"no\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M12 7v6\"/><path d=\"M12 17.5v.5\"/></svg></i>일의 자리 숫자가 9라서 짝수가 아니에요.</li></ul></div>",
+      "css": ":host{--board:#1E4A3B;--board-hi:#26584A;--board-lo:#163A2E;--edge:rgba(244,241,232,.34);--hair:rgba(244,241,232,.14);--chalk:#F4F1E8;--chalk-2:#C9DDD1;--chalk-3:#9DBBAB;--paper:#F7F3E8;--paper-2:#EFE8D7;--paper-line:#DDD4C0;--ink:#1F2420;--ink-2:#4E574F;--yellow:#FFD84D;--yellow-ink:#2B2614;--pink:#FF9DB0;--mint:#86DDAE;--m0:#E4483B;--m1:#2D7FD3;--m2:#F2B230;--m3:#2F9A62;--m4:#8C5BD6;--display:'Jua','Apple SD Gothic Neo',sans-serif;--body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-wrap{background:var(--board);padding:20px;font-family:var(--body);color:var(--chalk);background:var(--board-lo);border-radius:14px;padding:18px} .ds-checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px} .ds-checks li{display:flex;gap:10px;align-items:flex-start;font:400 17px/1.55 var(--body);word-break:keep-all} .ds-checks i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none} .ds-checks svg{width:18px;height:18px} .ds-checks .ok{color:var(--chalk-2)} .ds-checks .ok i{background:var(--mint);color:#0F3D27} .ds-checks .no{color:#fff} .ds-checks .no i{background:var(--pink);color:#4A0E1E}"
+    },
+    {
+      "name": "Chalkboard Pad Tools",
+      "kind": "nav",
+      "refersTo": "pad-tool",
+      "description": "Pill tool row for the scratch board; active tool inverts to solid chalk.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-tools\"><button class=\"ds-tool on\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20l4-1 11-11-3-3L5 16z\"/><path d=\"M14 7l3 3\"/></svg>분필</button><button class=\"ds-tool\"><span class=\"sw\" style=\"background:#FFD84D\"></span>노랑</button><button class=\"ds-tool\"><span class=\"sw\" style=\"background:#FF9DB0\"></span>분홍</button></div></div>",
+      "css": ":host{--board:#1E4A3B;--board-hi:#26584A;--board-lo:#163A2E;--edge:rgba(244,241,232,.34);--hair:rgba(244,241,232,.14);--chalk:#F4F1E8;--chalk-2:#C9DDD1;--chalk-3:#9DBBAB;--paper:#F7F3E8;--paper-2:#EFE8D7;--paper-line:#DDD4C0;--ink:#1F2420;--ink-2:#4E574F;--yellow:#FFD84D;--yellow-ink:#2B2614;--pink:#FF9DB0;--mint:#86DDAE;--m0:#E4483B;--m1:#2D7FD3;--m2:#F2B230;--m3:#2F9A62;--m4:#8C5BD6;--display:'Jua','Apple SD Gothic Neo',sans-serif;--body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-wrap{background:var(--board);padding:20px;font-family:var(--body);color:var(--chalk);} .ds-tools{display:flex;gap:6px;padding:10px;border:2px solid var(--hair);border-radius:14px} .ds-tool{min-height:56px;padding:0 14px;border:0;border-radius:999px;background:none;display:inline-flex;align-items:center;gap:8px;font:600 16px var(--body);color:var(--chalk-2);cursor:pointer} .ds-tool svg{width:22px;height:22px} .ds-tool .sw{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.15)} .ds-tool:hover,.ds-tool:active{background:var(--hair)} .ds-tool:focus-visible{outline:3px solid var(--yellow);outline-offset:3px} .ds-tool.on,.ds-tool.on:hover{background:var(--chalk);color:var(--board)}"
+    },
+    {
+      "name": "Unit Row",
+      "kind": "card",
+      "refersTo": "unit-row",
+      "description": "Raised-board unit row with a magnet badge, progress dots, and a Jua count.",
+      "html": "<div class=\"ds-wrap\"><button class=\"ds-unit\"><span class=\"ds-mag\">B</span><span><b>조건이 두 개인 수</b><small>조건을 하나도 빠뜨리지 않고 확인해요.</small><span class=\"ds-dots\"><i class=\"done\"></i><i class=\"doing\"></i><i></i><i></i></span></span><span class=\"ds-cnt\">1<small>/10</small></span></button></div>",
+      "css": ":host{--board:#1E4A3B;--board-hi:#26584A;--board-lo:#163A2E;--edge:rgba(244,241,232,.34);--hair:rgba(244,241,232,.14);--chalk:#F4F1E8;--chalk-2:#C9DDD1;--chalk-3:#9DBBAB;--paper:#F7F3E8;--paper-2:#EFE8D7;--paper-line:#DDD4C0;--ink:#1F2420;--ink-2:#4E574F;--yellow:#FFD84D;--yellow-ink:#2B2614;--pink:#FF9DB0;--mint:#86DDAE;--m0:#E4483B;--m1:#2D7FD3;--m2:#F2B230;--m3:#2F9A62;--m4:#8C5BD6;--display:'Jua','Apple SD Gothic Neo',sans-serif;--body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-wrap{background:var(--board);padding:20px;font-family:var(--body);color:var(--chalk);} .ds-unit{width:100%;display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:center;padding:16px 20px;border:0;border-radius:14px;background:var(--board-hi);color:var(--chalk);text-align:left;font-family:var(--body);cursor:pointer;transition:background-color .2s} .ds-unit:active{background:#2E6553} .ds-unit:focus-visible{outline:3px solid var(--yellow);outline-offset:3px} .ds-unit b{display:block;font-size:21px} .ds-unit small{display:block;font-size:16px;color:var(--chalk-2)} .ds-mag{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:400 30px var(--display);color:#fff;background:var(--m1);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.3)} .ds-dots{display:flex;gap:7px;margin-top:10px} .ds-dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--chalk-3);box-sizing:border-box} .ds-dots i.done{border-color:var(--chalk);background:var(--chalk)} .ds-dots i.doing{border-color:var(--chalk);background:linear-gradient(90deg,var(--chalk) 50%,transparent 50%)} .ds-cnt{font:400 34px var(--display)} .ds-cnt small{display:inline;font-size:18px;color:var(--chalk-2)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Magnets on the Chalkboard",
+    "overview": "The whole app is a classroom chalkboard. A flat green board is the ground of every screen. Problems arrive on cream paper sheets pinned by two round magnets. The scratch pad is not a panel laid over the board: it is the board, outlined by a single chalk hairline, and the Pencil writes in chalk white. Anything the child handles to build an answer is a primary-colored magnet tile: the 5x2 keypad, the unit badges, the corner pins. When a digit lands, it snaps into a paper slot.\n\nThe system is flat and tactile at once. The board carries no texture, no wood frame, and no gradient. Depth exists only where a physical object would sit above the board: paper sheets, magnets, and the yellow submit button. Chalk yellow is the single live color. It marks the current step, the selected option, the active slot, every found condition (as a highlighter-style chalk underline), and the primary action. Chalk pink is reserved for \"look again\", never for \"wrong\". The layout is dense enough to hold sheet, tray, and board in one landscape iPad viewport, but every target stays at or above 56px.\n\nThe direction explicitly rejects the white-card edu app with a blue accent. Blue exists only as one magnet among five.",
+    "keyCharacteristics": [
+      "Flat chalkboard green ground (#1E4A3B family) on every screen, overlays included.",
+      "Cream paper sheets with soft two-layer shadows, held by red and blue magnet pins.",
+      "Chalk yellow owns every live, selected, current, and found state.",
+      "Five primary magnet colors cycle across keypad digits and unit badges.",
+      "Jua (self-hosted subset) for numbers, problem IDs, and chalk-written lines; the platform Korean sans for reading text.",
+      "Touch-first: 56px minimum targets, press feedback via a 2px downward nudge, no hover-only affordances."
+    ],
+    "rules": [
+      {
+        "name": "The One Live Chalk Rule",
+        "body": "Chalk yellow is the board's only highlight. It means \"here, now, found\" (plus the routine's step numerals, hint labels, and praise marks that point at the routine). No second accent hue joins it, and yellow surfaces always carry dark Yellow Ink text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pink Is Not Red Rule",
+        "body": "A condition the answer misses is shown in chalk pink with a sentence that names it. There is no error red in the UI; red belongs to a magnet.",
+        "section": "colors"
+      },
+      {
+        "name": "The Magnets Are Objects Rule",
+        "body": "The five magnet primaries are for things the child picks up or that pin something down. Never use them for text accents, backgrounds, or status.",
+        "section": "colors"
+      },
+      {
+        "name": "The Chalk Numbers Rule",
+        "body": "Digits the child reads as objects (problem numbers, slots, keys, cards, dice, scan-table numbers) are set in Jua. Digits inside a sentence stay in the body sans, with tabular numerals on by default.",
+        "section": "typography"
+      },
+      {
+        "name": "The Keep-All Rule",
+        "body": "All Korean running text breaks by word (`word-break: keep-all`), so a word never splits across lines.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Objects Lift Rule",
+        "body": "Paper, magnets, and the primary button cast shadows. Board regions, chips, pills, and outlines never do.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every screen on the flat chalkboard green (#1E4A3B) with no texture, grain, gradient, or wood frame.",
+      "Do put problems and explanations on cream paper (#F7F3E8) with ink text, and let the board carry chalk-colored text.",
+      "Do use chalk yellow (#FFD84D) with yellow ink (#2B2614) for every current, selected, and found state, and for the single primary action.",
+      "Do mark found conditions with the 38%-height yellow chalk band under the text, not with a box or a color change.",
+      "Do build answer input from magnet tiles snapping into paper slots, with the five magnet colors in fixed order.",
+      "Do keep touch targets at 56px or more and give feedback by pressing down 2px, not by hovering.",
+      "Do use the shared ease (`cubic-bezier(.16,1,.3,1)`) and honor reduced motion (animations off, dust removed).",
+      "Do pair every check or recheck mark with a sentence, such as \"3의 배수 ✓, 짝수 ✗\"."
+    ],
+    "donts": [
+      "Don't build white cards with a blue accent; blue is one magnet, never the UI accent.",
+      "Don't use red or the word \"틀렸어요\" alone for a miss; misses are chalk pink and named per condition.",
+      "Don't use magnet primaries for text, backgrounds, or status outside handled objects (keys, unit magnets, pins, placed digits).",
+      "Don't add shadows to board regions, chips, pills, or the pad; only paper, magnets, and the primary button lift.",
+      "Don't set the problem sentence below 22px or body text below 17px on child-facing screens.",
+      "Don't use glyphs or emoji as interface icons; UI icons are authored SVG with a 2.2px round stroke."
+    ]
+  }
+}

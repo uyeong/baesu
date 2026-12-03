@@ -1,0 +1,18 @@
+{
+  "name": "baesu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "생각하는 배수: 초등 4학년 배수 문제 50제를 단계별로 풀어 보는 iPad 웹앱",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node test/engine.test.js",
+    "shots": "npm run build && node test/shots.js",
+    "icons": "node test/icon.js"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "subset-font": "^2.10.0"
+  }
+}
